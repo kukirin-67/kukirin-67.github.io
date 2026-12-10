@@ -192,6 +192,7 @@ export default function Home() {
             preferences={preferences}
             rankedCapsules={rankedCapsules}
             personalizationEnabled={personalizationEnabled}
+            onUpdatePreferences={handleUpdatePreferences}
             onEnablePersonalization={() => setPersonalizationEnabled(true)}
             onBackToSilhouette={() => navigateTo("silhouette")}
             onOpenWhyThis={(item) => setWhyItem(item)}

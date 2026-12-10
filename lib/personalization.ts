@@ -4,11 +4,12 @@ import {
   BrandName,
   CAPSULES,
   Capsule,
+  MODEL_PROFILE_LABELS,
   MOOD_OPTIONS,
+  ModelProfile,
   MoodId,
   OCCASION_CARDS,
   OccasionId,
-  SEASON_OPTIONS,
   SeasonId,
   SizeCode,
 } from "@/data/capsules";
@@ -36,6 +37,8 @@ export interface ScoredCapsule {
   capsule: Capsule;
   matchPercent: number;
   isPersonalized: boolean;
+  matchesTargetProfile: boolean;
+  targetProfile: ModelProfile;
   reasons: ReasonItem[];
   bodyShapeTip: string;
   sizeRecommendation: SizeRecommendation;
@@ -46,11 +49,33 @@ export const DEFAULT_PREFERENCES: UserPreferences = {
   bodyShape: "klepsydra",
   mood: "wieczorowy-blask",
   season: "caloroczna",
-  maxBudget: 170,
+  maxBudget: 175,
   heightCm: 167,
   brand: "Zara",
   brandSize: "S",
 };
+
+export function resolveTargetModelProfile(
+  prefs: UserPreferences,
+  recommendedSize: SizeCode
+): ModelProfile {
+  // Size L or XL -> always prioritize authentic curvy / plus-size L-XL representation
+  if (
+    recommendedSize === "L" ||
+    recommendedSize === "XL" ||
+    prefs.brandSize === "L" ||
+    prefs.brandSize === "XL"
+  ) {
+    return "curvy-xl";
+  }
+
+  // Petite body shape or height <= 162 cm -> authentic petite representation
+  if (prefs.bodyShape === "petite" || prefs.heightCm <= 162) {
+    return "petite";
+  }
+
+  return "regular";
+}
 
 export function rankCapsules(
   prefs: UserPreferences,
@@ -62,12 +87,19 @@ export function rankCapsules(
     prefs.brandSize,
     prefs.bodyShape
   );
+  const targetProfile = resolveTargetModelProfile(
+    prefs,
+    sizeRecommendation.recommendedSize
+  );
 
+  // Neutral catalog when AI personalization is OFF (all 120 capsules in fixed order)
   if (!personalizationEnabled) {
     return CAPSULES.map((capsule) => ({
       capsule,
       matchPercent: 0,
       isPersonalized: false,
+      matchesTargetProfile: false,
+      targetProfile,
       reasons: [],
       bodyShapeTip: capsule.bodyShapeFitNote[prefs.bodyShape],
       sizeRecommendation,
@@ -80,30 +112,41 @@ export function rankCapsules(
     BODY_SHAPES.find((s) => s.id === prefs.bodyShape)?.label ?? prefs.bodyShape;
   const moodLabel =
     MOOD_OPTIONS.find((m) => m.id === prefs.mood)?.label ?? prefs.mood;
-  const seasonLabel =
-    SEASON_OPTIONS.find((s) => s.id === prefs.season)?.label ?? prefs.season;
+  const targetProfileLabel = MODEL_PROFILE_LABELS[targetProfile];
 
-  const scored: ScoredCapsule[] = CAPSULES.map((capsule) => {
+  // Strictly disjoint collection: ONLY capsules belonging to the chosen occasion (30 unique items!)
+  const occasionPool = CAPSULES.filter((c) => c.occasion === prefs.occasion);
+
+  const scored: ScoredCapsule[] = occasionPool.map((capsule) => {
     const reasons: ReasonItem[] = [];
 
-    // 1. Occasion (35%)
-    const occasionPrimary = capsule.occasions[0] === prefs.occasion;
-    const occasionMatch = capsule.occasions.includes(prefs.occasion);
-    const occasionPoints = occasionPrimary ? 35 : occasionMatch ? 28 : 8;
+    // 1. Body-size & visual representation match (35 pts)
+    const exactProfile = capsule.modelProfile === targetProfile;
+    const profilePoints = exactProfile
+      ? 35
+      : targetProfile === "curvy-xl"
+        ? 8
+        : targetProfile === "petite"
+          ? capsule.modelProfile === "regular"
+            ? 14
+            : 10
+          : capsule.modelProfile === "petite"
+            ? 18
+            : 14;
+
     reasons.push({
-      label: `Okazja: ${occasionLabel}`,
-      points: occasionPoints,
+      label: `Reprezentacja: ${targetProfileLabel}`,
+      points: profilePoints,
       maxPoints: 35,
-      detail: occasionPrimary
-        ? "Kapsuła zaprojektowana specjalnie na to wydarzenie"
-        : occasionMatch
-          ? "Sprawdzi się również w dress code’ie tej okazji"
-          : "Alternatywna propozycja z innej kategorii",
+      detail: exactProfile
+        ? `Zdjęcie i konstrukcja kroju odpowiadają Twojemu rozmiarowi (${sizeRecommendation.recommendedSize}) oraz proporcjom`
+        : `Dostępna w Twoim rozmiarze ${sizeRecommendation.recommendedSize} (zdjęcie z linii ${capsule.modelProfileLabel.toLowerCase()})`,
     });
 
-    // 2. Body shape (25%)
-    const shapeMatch = capsule.bestBodyShapes.includes(prefs.bodyShape);
-    const shapePoints = shapeMatch ? 25 : 14;
+    // 2. Body shape tailoring match (25 pts)
+    const shapeIndex = capsule.bestBodyShapes.indexOf(prefs.bodyShape);
+    const shapePoints =
+      shapeIndex === 0 ? 25 : shapeIndex > 0 ? 21 : 10;
     reasons.push({
       label: `Sylwetka: ${shapeLabel}`,
       points: shapePoints,
@@ -111,56 +154,58 @@ export function rankCapsules(
       detail: capsule.bodyShapeFitNote[prefs.bodyShape],
     });
 
-    // 3. Mood (20%)
-    const moodMatch = capsule.moods.includes(prefs.mood);
-    const moodPoints = moodMatch ? 20 : 9;
+    // 3. Occasion exclusivity (20 pts)
     reasons.push({
-      label: `Styl i nastrój: ${moodLabel}`,
-      points: moodPoints,
+      label: `Kolekcja: ${occasionLabel}`,
+      points: 20,
       maxPoints: 20,
-      detail: moodMatch
-        ? "Paleta, fason i dodatki odpowiadają wybranemu klimatowi"
-        : "Subtelnie inny charakter — ciekawa alternatywa",
+      detail: `Kreacja z dedykowanej, 30-elementowej kolekcji „${occasionLabel}”`,
     });
 
-    // 4. Budget (15%)
+    // 4. Mood / style alignment (12 pts)
+    const moodMatch = capsule.moods.includes(prefs.mood);
+    const moodPoints = moodMatch ? 12 : 6;
+    reasons.push({
+      label: `Kierunek: ${moodLabel}`,
+      points: moodPoints,
+      maxPoints: 12,
+      detail: moodMatch
+        ? "Charakter tkaniny i dodatków odpowiada wybranemu klimatowi"
+        : "Ciekawa wariacja stylistyczna w ramach tej samej okazji",
+    });
+
+    // 5. Budget fit (8 pts)
     const withinBudget = capsule.price4Days <= prefs.maxBudget;
-    const closeToBudget = capsule.price4Days <= prefs.maxBudget + 20;
-    const budgetPoints = withinBudget ? 15 : closeToBudget ? 9 : 4;
+    const closeBudget = capsule.price4Days <= prefs.maxBudget + 20;
+    const budgetPoints = withinBudget ? 8 : closeBudget ? 5 : 2;
     reasons.push({
       label: `Budżet ≤ ${prefs.maxBudget} zł`,
       points: budgetPoints,
-      maxPoints: 15,
+      maxPoints: 8,
       detail: withinBudget
-        ? `Cena ${capsule.price4Days} zł za 4 dni mieści się w Twoim budżecie`
+        ? `Cena ${capsule.price4Days} zł za 4 dni mieści się w Twoim limicie`
         : `Cena ${capsule.price4Days} zł za 4 dni lekko przekracza wybrany limit`,
     });
 
-    // 5. Season (5%)
-    const seasonMatch =
-      capsule.seasons.includes(prefs.season) ||
-      capsule.seasons.includes("caloroczna");
-    const seasonPoints = seasonMatch ? 5 : 2;
-    reasons.push({
-      label: `Pora roku: ${seasonLabel}`,
-      points: seasonPoints,
-      maxPoints: 5,
-      detail: seasonMatch
-        ? "Gramatura tkaniny odpowiednia na ten termin"
-        : "Wymaga okrycia wierzchniego w chłodniejszy wieczór",
-    });
-
-    const total = reasons.reduce((sum, item) => sum + item.points, 0);
+    const total = reasons.reduce((sum, r) => sum + r.points, 0);
 
     return {
       capsule,
       matchPercent: Math.min(99, total),
       isPersonalized: true,
+      matchesTargetProfile: exactProfile,
+      targetProfile,
       reasons,
       bodyShapeTip: capsule.bodyShapeFitNote[prefs.bodyShape],
       sizeRecommendation,
     };
   });
 
-  return scored.sort((a, b) => b.matchPercent - a.matchPercent);
+  // Sort strictly by exact profile representation first, then total score
+  return scored.sort((a, b) => {
+    if (a.matchesTargetProfile !== b.matchesTargetProfile) {
+      return a.matchesTargetProfile ? -1 : 1;
+    }
+    return b.matchPercent - a.matchPercent;
+  });
 }

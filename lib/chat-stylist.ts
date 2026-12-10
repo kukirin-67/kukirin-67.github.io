@@ -5,6 +5,7 @@ import {
   OCCASION_CARDS,
   OccasionId,
   SeasonId,
+  SizeCode,
 } from "@/data/capsules";
 import { UserPreferences } from "@/lib/personalization";
 
@@ -26,15 +27,8 @@ export const INITIAL_CHAT_MESSAGES: ChatMessage[] = [
   {
     id: "welcome-1",
     sender: "ai",
-    text: "Cześć! Jestem Twoją stylistką AI w DRESSBOX. Na jaką okazję się szykujesz i jakiego ubrania potrzebujesz? Napisz np. o studniówce, spotkaniu biznesowym, swojej sylwetce albo budżecie — dobiorę dla Ciebie 3 gotowe kapsuły.",
+    text: "Cześć! Na jaką okazję się szykujesz? Napisz np. o studniówce, gali, spotkaniu biznesowym, swojej sylwetce i rozmiarze (np. gruszka XL albo petite S).",
   },
-];
-
-export const QUICK_PROMPTS: string[] = [
-  "Szykuję się na studniówkę, sylwetka klepsydra, budżet do 170 zł",
-  "Potrzebuję zestawu na ważne spotkanie biznesowe, minimalistycznie",
-  "Idę na wesele wiosną, mam sylwetkę gruszki, do 150 zł",
-  "Mam obronę pracy i jestem drobna (160 cm), szukam elegancji",
 ];
 
 function normalizePolish(input: string): string {
@@ -74,15 +68,14 @@ export function analyzeStylistMessage(
     normalized.includes("biur") ||
     normalized.includes("konferencj") ||
     normalized.includes("negocjacj") ||
-    normalized.includes("garnitur") ||
-    normalized.includes("prac")
+    normalized.includes("garnitur")
   ) {
     detectedOccasion = "biznes";
   } else if (
     normalized.includes("wesel") ||
     normalized.includes("gal") ||
     normalized.includes("bankiet") ||
-    normalized.includes("wieczor")
+    normalized.includes("koktajl")
   ) {
     detectedOccasion = "wesele-gala";
   } else if (
@@ -125,34 +118,48 @@ export function analyzeStylistMessage(
     if (label) detectedTags.push(`Sylwetka: ${label}`);
   }
 
+  // Detect size (XS, S, M, L, XL, plus size, curvy)
+  let detectedSize: SizeCode | undefined;
+  if (
+    /\bxl\b/.test(normalized) ||
+    normalized.includes("plus size") ||
+    normalized.includes("curvy") ||
+    normalized.includes("peln")
+  ) {
+    detectedSize = "XL";
+  } else if (/\bxs\b/.test(normalized)) {
+    detectedSize = "XS";
+  } else if (/(?:rozmiar\s*)?\bl\b/.test(normalized)) {
+    detectedSize = "L";
+  } else if (/(?:rozmiar\s*)?\bm\b/.test(normalized)) {
+    detectedSize = "M";
+  } else if (/(?:rozmiar\s*)?\bs\b/.test(normalized)) {
+    detectedSize = "S";
+  }
+
+  if (detectedSize) {
+    updates.brandSize = detectedSize;
+    detectedTags.push(`Rozmiar: ${detectedSize}`);
+  }
+
   // Detect mood
   let detectedMood: MoodId | undefined;
   if (
     normalized.includes("blask") ||
     normalized.includes("glamour") ||
     normalized.includes("efekt") ||
-    normalized.includes("ksiezniczk") ||
     normalized.includes("tiul")
   ) {
     detectedMood = "wieczorowy-blask";
   } else if (
     normalized.includes("pewn") ||
     normalized.includes("power") ||
-    normalized.includes("mocn") ||
     normalized.includes("profesjonal")
   ) {
     detectedMood = "pewna-siebie";
-  } else if (
-    normalized.includes("minimal") ||
-    normalized.includes("prost") ||
-    normalized.includes("skromn")
-  ) {
+  } else if (normalized.includes("minimal") || normalized.includes("prost")) {
     detectedMood = "minimalizm";
-  } else if (
-    normalized.includes("elegan") ||
-    normalized.includes("klasycz") ||
-    normalized.includes("szyk")
-  ) {
+  } else if (normalized.includes("elegan") || normalized.includes("klasycz")) {
     detectedMood = "nowoczesna-elegancja";
   } else if (detectedOccasion === "studniowka") {
     detectedMood = "wieczorowy-blask";
@@ -170,9 +177,7 @@ export function analyzeStylistMessage(
     normalized.includes("wiosn") ||
     normalized.includes("lat") ||
     normalized.includes("maj") ||
-    normalized.includes("czerwi") ||
-    normalized.includes("lipi") ||
-    normalized.includes("sierpi")
+    normalized.includes("czerwi")
   ) {
     detectedSeason = "wiosna-lato";
     detectedTags.push("Pora roku: Wiosna / Lato");
@@ -180,9 +185,7 @@ export function analyzeStylistMessage(
     normalized.includes("zim") ||
     normalized.includes("jesie") ||
     normalized.includes("stycz") ||
-    normalized.includes("lut") ||
-    normalized.includes("listopad") ||
-    normalized.includes("grudzi")
+    normalized.includes("lut")
   ) {
     detectedSeason = "jesien-zima";
     detectedTags.push("Pora roku: Jesień / Zima");
@@ -191,7 +194,7 @@ export function analyzeStylistMessage(
     updates.season = detectedSeason;
   }
 
-  // Detect height (145-190 cm)
+  // Detect height (148-190 cm)
   const heightMatch = normalized.match(/(1[4-9][0-9])\s*cm/);
   if (heightMatch) {
     const parsedHeight = Number(heightMatch[1]);
@@ -205,7 +208,7 @@ export function analyzeStylistMessage(
     }
   }
 
-  // Detect budget (80-300 zł)
+  // Detect budget (90-300 zł)
   const budgetMatch = normalized.match(/(?:do\s*)?(\d{2,3})\s*(?:zl|pln)/);
   if (budgetMatch) {
     const parsedBudget = Number(budgetMatch[1]);
@@ -215,7 +218,6 @@ export function analyzeStylistMessage(
     }
   }
 
-  // Build natural Polish response
   const finalOccasion = updates.occasion ?? currentPrefs.occasion;
   const occasionName =
     OCCASION_CARDS.find((o) => o.id === finalOccasion)?.title ?? "to wydarzenie";
@@ -223,20 +225,15 @@ export function analyzeStylistMessage(
   if (detectedTags.length === 0) {
     return {
       reply:
-        "Super, chętnie pomogę! Napisz proszę, czy szykujesz się na studniówkę, spotkanie biznesowe, wesele czy obronę — albo kliknij różowo-szary kafelek okazji poniżej. Możesz też dodać typ swojej sylwetki.",
+        "Opisz swoją okazję (studniówka, spotkanie biznesowe, gala/wesele albo obrona), sylwetkę i rozmiar — np. «studniówka, gruszka XL» — albo wybierz szafę poniżej.",
       updates,
       detectedTags,
       readyToShowCapsules: false,
     };
   }
 
-  const missingShape = !updates.bodyShape;
-  const followUp = missingShape
-    ? " Ustawiłam już wstępne kapsuły — w kroku poniżej możesz jeszcze doprecyzować typ sylwetki i rozmiar z noszonych marek."
-    : " Dopasowałam kroje do Twojej sylwetki oraz wydarzenia — poniżej czekają już 3 gotowe kapsuły DRESSBOX!";
-
   return {
-    reply: `Brzmi świetnie! Dla okazji „${occasionName}” przygotowałam propozycje kompletnych zestawów (ubranie + dodatki).${followUp}`,
+    reply: `Gotowe! Ustawiłam dedykowaną kolekcję 30 stylizacji „${occasionName}” z dopasowaniem reprezentacji sylwetki i rozmiaru.`,
     updates,
     detectedTags,
     readyToShowCapsules: true,

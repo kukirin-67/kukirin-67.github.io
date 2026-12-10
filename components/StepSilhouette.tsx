@@ -5,12 +5,16 @@ import {
   BRAND_OPTIONS,
   BodyShapeId,
   BrandName,
+  MODEL_PROFILE_LABELS,
   MOOD_OPTIONS,
   OCCASION_CARDS,
   SIZE_OPTIONS,
   SizeCode,
 } from "@/data/capsules";
-import { UserPreferences } from "@/lib/personalization";
+import {
+  UserPreferences,
+  resolveTargetModelProfile,
+} from "@/lib/personalization";
 import { SizeRecommendation } from "@/lib/sizing";
 
 interface StepSilhouetteProps {
@@ -30,6 +34,11 @@ export function StepSilhouette({
 }: StepSilhouetteProps) {
   const occasionTitle =
     OCCASION_CARDS.find((o) => o.id === preferences.occasion)?.title ?? "";
+  const targetProfile = resolveTargetModelProfile(
+    preferences,
+    sizeRecommendation.recommendedSize
+  );
+  const targetProfileLabel = MODEL_PROFILE_LABELS[targetProfile];
 
   return (
     <section className="animate-step mx-auto flex w-full max-w-5xl flex-1 flex-col justify-center px-4 py-6 sm:px-6 sm:py-8">
@@ -233,6 +242,9 @@ export function StepSilhouette({
                 Rozmiar {sizeRecommendation.recommendedSize} ·{" "}
                 {sizeRecommendation.lengthLabel}
               </p>
+              <p className="mt-1 text-[11px] font-medium text-[#5c4852]">
+                Widok kolekcji: {targetProfileLabel}
+              </p>
               <p className="mt-1 text-[11px] leading-relaxed text-[#62626c]">
                 {sizeRecommendation.detailNote}
               </p>
@@ -244,7 +256,7 @@ export function StepSilhouette({
             onClick={onSubmitToResults}
             className="w-full rounded-full bg-[#0c0c0f] px-6 py-3.5 text-sm font-medium text-white transition hover:bg-[#23232a]"
           >
-            Znajdź moje 3 kreacje →
+            Pokaż dobrane kreacje (30 w kolekcji) →
           </button>
         </div>
       </div>

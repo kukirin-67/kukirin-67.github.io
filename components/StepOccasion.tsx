@@ -22,9 +22,9 @@ interface StepOccasionProps {
 }
 
 const EXAMPLE_PROMPTS = [
-  "Studniówka, sylwetka klepsydra, do 170 zł",
-  "Ważne spotkanie biznesowe, minimalizm",
-  "Wesele wiosną, sylwetka gruszka",
+  "Studniówka, sylwetka gruszka, rozmiar XL",
+  "Wesele i gala, petite 158 cm, do 160 zł",
+  "Spotkanie biznesowe, rozmiar L, minimalizm",
 ];
 
 export function StepOccasion({
@@ -185,8 +185,8 @@ export function StepOccasion({
                   </p>
                 </div>
 
-                <span className="mt-4 inline-flex items-center gap-1 text-[11px] font-medium text-[#0c0c0f]">
-                  <span>Wybierz</span>
+                <span className="mt-4 inline-flex items-center justify-between gap-2 text-[11px] font-medium text-[#0c0c0f]">
+                  <span className="text-[#72646b]">{card.countLabel}</span>
                   <span className="transition-transform group-hover:translate-x-0.5">
                     →
                   </span>

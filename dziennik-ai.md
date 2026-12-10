@@ -111,3 +111,19 @@ Ten plik dokumentuje jawność współpracy zespołu z narzędziami AI na kursie
 - **Weryfikacja i decyzja człowieka:**
   - Użytkownik zdecydował o rozbudowie kolekcji do ok. 30 unikalnych stylizacji na każdą okazję oraz pełnej różnorodności ciał i rozmiarów na zdjęciach.
   - Oczekiwanie na akceptację 5-punktowego planu.
+
+### 11.12.2026 · Bramka G3 · Wdrożenie 120 unikalnych stylizacji (30 na okazję) i pełnej reprezentacji sylwetek (Petite / XS–M / L–XL Curvy)
+- **Osoba prowadząca sesję:** Użytkownik repozytorium
+- **Narzędzie / model AI:** Antigravity
+- **Cel:** Zbudowanie szerokiej, rozłącznej kolekcji 120 stylizacji (po 30 różnych na Studniówkę, Wesele i galę, Spotkanie biznesowe oraz Obronę i wyjazd) oraz zapewnienie autentycznej reprezentacji sylwetek i rozmiarów na zdjęciach (np. kobiety L–XL curvy przy wyborze Gruszki XL, modelki Petite przy wyborze Petite).
+- **Co zrobiło AI:**
+  - Pozyskało i wizualnie zweryfikowało (poprzez arkusze kontrolne) 112 unikalnych, wysokorozdzielczych fotografii modowych na bezpłatnej **Pexels License** (zoptymalizowanych lokalnie w `public/images/catalog/` do `640×860`, lekki JPEG ~40 KB) oraz połączyło je z 8 studyjnymi fotografiami z `public/images/capsules/` w dokładnie **120 rozłącznych kapsuł** (zero duplikatów między okazjami; 34 `curvy-xl`, 41 `petite`, 45 `regular`).
+  - Zapisało pełny katalog w `data/catalog-seeds.ts` i `data/capsules.ts` (każda okazja ma własne, niepowtarzalne 30 stylizacji) oraz przebudowało `lib/personalization.ts` i `lib/chat-stylist.ts` pod twarde rozdzielenie okazji oraz silną wagę reprezentacji sylwetki i rozmiaru (`L–XL Curvy` przy rozmiarach `L`/`XL`, `Petite` przy wyborze `Petite` lub wzroście `≤ 162 cm`).
+  - Zaktualizowało `StepOccasion.tsx`, `StepSilhouette.tsx` i `StepResults.tsx` — dodając widok **TOP 3 od AI**, rozwijanie **wszystkich 30 stylizacji dla wybranej okazji**, natychmiastowy pasek przełączania okazji/sylwetki/rozmiaru w locie oraz filtr reprezentacji.
+  - Wpisało wszystkie 112 źródeł Pexels (ID + URL + Pexels License) do `ASSETS.md`, zaktualizowało `CLAUDE.md`, zweryfikowało `eslint` + `tsc` i wdrożyło aktualizację na GitHub Pages (`https://kukirin-67.github.io/`).
+- **Czego AI NIE zrobiło:**
+  - Nie używało płatnych ani chronionych zdjęć bez otwartej licencji; wszystkie 112 nowych zdjęć pochodzi wyłącznie z Pexels (Pexels License) i zostało odfiltrowane wizualnie.
+  - Nie generowało nowych obrazów AI (limit `HTTP 429` generatora).
+- **Weryfikacja i decyzja człowieka:**
+  - Użytkownik zatwierdził plan (`lets go!`).
+  - Do weryfikacji po publikacji na `https://kukirin-67.github.io/`: przełączenie między Studniówką a Galą (brak powtórek), przełączenie między `Petite` a `Gruszka + XL` (natychmiastowa zmiana zdjęć na reprezentatywne modelki) oraz przejrzenie 30 stylizacji w wybranej okazji.

@@ -1,3 +1,5 @@
+import { CAPSULE_SEEDS } from "@/data/catalog-seeds";
+
 export type OccasionId =
   | "studniowka"
   | "biznes"
@@ -10,6 +12,8 @@ export type BodyShapeId =
   | "prostokat"
   | "jablko"
   | "petite";
+
+export type ModelProfile = "curvy-xl" | "petite" | "regular";
 
 export type MoodId =
   | "wieczorowy-blask"
@@ -43,15 +47,16 @@ export interface Capsule {
   name: string;
   tagline: string;
   collection: string;
+  occasion: OccasionId;
+  modelProfile: ModelProfile;
+  modelProfileLabel: string;
   image: string;
   price4Days: number;
   retailReference: number;
-  occasions: OccasionId[];
   bestBodyShapes: BodyShapeId[];
   bodyShapeFitNote: Record<BodyShapeId, string>;
   moods: MoodId[];
   seasons: SeasonId[];
-  cutHighlights: string[];
   items: {
     main: string;
     bag: string;
@@ -67,6 +72,7 @@ export interface OccasionCardMeta {
   code: string;
   title: string;
   subtitle: string;
+  countLabel: string;
   previewImage: string;
 }
 
@@ -88,28 +94,32 @@ export const OCCASION_CARDS: OccasionCardMeta[] = [
     id: "studniowka",
     code: "01",
     title: "Studniówka i bal",
-    subtitle: "Kreacja maxi + dopasowane dodatki na jeden wieczór",
+    subtitle: "30 unikalnych kreacji balowych i studniówkowych",
+    countLabel: "30 stylizacji",
     previewImage: "/images/capsules/rose-velvet-prom.jpg",
   },
   {
     id: "biznes",
     code: "02",
     title: "Spotkanie biznesowe",
-    subtitle: "Nowoczesny garnitur lub sukienka-marynarka",
+    subtitle: "30 garniturów, marynarek i sukienek executive",
+    countLabel: "30 stylizacji",
     previewImage: "/images/capsules/power-graphite-suit.jpg",
   },
   {
     id: "wesele-gala",
     code: "03",
     title: "Wesele i gala",
-    subtitle: "Satynowe midi lub suknia wieczorowa bez kupowania",
+    subtitle: "30 odrębnych sukien galowych i koktajlowych",
+    countLabel: "30 stylizacji",
     previewImage: "/images/capsules/silver-mist-midi.jpg",
   },
   {
     id: "obrona-delegacja",
     code: "04",
     title: "Obrona i wyjazd",
-    subtitle: "Minimalistyczna kapsuła gotowa do spakowania",
+    subtitle: "30 smart-eleganckich kapsuł bez ciężkiej walizki",
+    countLabel: "30 stylizacji",
     previewImage: "/images/capsules/ivory-tailored-set.jpg",
   },
 ];
@@ -186,6 +196,12 @@ export const BRAND_OPTIONS: BrandName[] = [
 
 export const SIZE_OPTIONS: SizeCode[] = ["XS", "S", "M", "L", "XL"];
 
+export const MODEL_PROFILE_LABELS: Record<ModelProfile, string> = {
+  "curvy-xl": "Reprezentacja L–XL (Curvy)",
+  petite: "Reprezentacja Petite",
+  regular: "Reprezentacja XS–M",
+};
+
 export const BRAND_SIZING_RULES: Record<
   BrandName,
   { offset: number; note: string }
@@ -242,237 +258,84 @@ const AR_GLASSES_NOIR: AccessoryOverlay = {
   hint: "Dopasuj skalę i kąt na wysokości oczu w kamerze lub na zdjęciu",
 };
 
-export const CAPSULES: Capsule[] = [
-  {
-    id: "rose-velvet-prom",
-    name: "Rose Satin Prom",
-    tagline: "Pudroworóżowa suknia maxi z gorsetową górą i subtelnym rozcięciem",
-    collection: "Studniówka",
-    image: "/images/capsules/rose-velvet-prom.jpg",
-    price4Days: 149,
-    retailReference: 890,
-    occasions: ["studniowka", "wesele-gala"],
-    bestBodyShapes: ["klepsydra", "gruszka", "petite"],
-    bodyShapeFitNote: {
-      klepsydra: "Gorsetowe cięcie podkreśla naturalne wcięcie w talii.",
-      gruszka: "Odkryta linia ramion równoważy biodra, a miękki dół spływa lekko.",
-      prostokat: "Wyprofilowany gorset buduje wyraźną linię talii.",
-      jablko: "Wyprofilowany dekolt wydłuża szyję, a lejący dół daje swobodę.",
-      petite: "Pionowe rozcięcie optycznie wydłuża nogi bez przytłaczania wzrostu.",
-    },
-    moods: ["wieczorowy-blask", "nowoczesna-elegancja"],
-    seasons: ["caloroczna", "jesien-zima", "wiosna-lato"],
-    cutHighlights: ["Gorsetowa talia", "Rozcięcie na nodze", "Jedwabisty połysk"],
-    items: {
-      main: "Suknia maxi Rose Satin z modelowanym gorsetem",
-      bag: "Satynowa pudroworóżowa kopertówka ze srebrnym zapięciem",
-      jewelry: "Delikatne kolczyki z perłą słodkowodną",
-    },
-    colorLabel: "Pudrowy róż / Srebro",
-    fabricNote: "Grubsza satyna wiskozowa, nie prześwituje i płynnie pracuje w tańcu.",
-    arAccessories: [AR_BAG_BLUSH, AR_GLASSES_NOIR],
-  },
-  {
-    id: "noir-editorial-gown",
-    name: "Noir Atelier Gown",
-    tagline: "Czarna suknia wieczorowa z asymetrycznym ramieniem i drapowaniem",
-    collection: "Studniówka & Gala",
-    image: "/images/capsules/noir-editorial-gown.jpg",
-    price4Days: 169,
-    retailReference: 1120,
-    occasions: ["studniowka", "wesele-gala"],
-    bestBodyShapes: ["klepsydra", "jablko", "prostokat"],
-    bodyShapeFitNote: {
-      klepsydra: "Dopasowana linia i delikatne drapowanie podkreślają symetrię.",
-      gruszka: "Asymetryczne ramię przyciąga wzrok w górę i wysmukla biodra.",
-      prostokat: "Skośne drapowanie w pasie rzeźbi talię bez sztywności.",
-      jablko: "Asymetryczny dekolt i czerń wysmuklają górną partię sylwetki.",
-      petite: "Jednolita czerń tworzy długą pionową linię, która dodaje wzrostu.",
-    },
-    moods: ["wieczorowy-blask", "pewna-siebie", "minimalizm"],
-    seasons: ["caloroczna", "jesien-zima"],
-    cutHighlights: ["Asymetryczne ramię", "Drapowanie w talii", "Głęboka czerń"],
-    items: {
-      main: "Czarna suknia wieczorowa maxi z krepy satynowej",
-      bag: "Strukturalna czarna torebka wieczorowa ze srebrnym detalem",
-      jewelry: "Smukłe srebrne kolczyki-kropelki",
-    },
-    colorLabel: "Czerń / Srebro",
-    fabricNote: "Elastyczna krepa satynowa — wygoda przez cały wieczór.",
-    arAccessories: [AR_BAG_NOIR, AR_GLASSES_NOIR],
-  },
-  {
-    id: "power-graphite-suit",
-    name: "Power Graphite Suit",
-    tagline: "Grafitowy garnitur krawiecki z jedwabnym topem w odcieniu śmietanki",
-    collection: "Biznes",
-    image: "/images/capsules/power-graphite-suit.jpg",
-    price4Days: 139,
-    retailReference: 980,
-    occasions: ["biznes", "obrona-delegacja"],
-    bestBodyShapes: ["prostokat", "jablko", "klepsydra"],
-    bodyShapeFitNote: {
-      klepsydra: "Taliowana marynarka na jeden guzik zachowuje proporcje pas–biodra.",
-      gruszka: "Wyraźna linia ramion marynarki idealnie wyrównuje sylwetkę.",
-      prostokat: "Strukturalne ramiona i prosty kant tworzą dopracowaną formę.",
-      jablko: "Głęboka klapa w literę V i proste spodnie wysmuklają pion.",
-      petite: "Spodnie z wyższym stanem wydłużają nogi przy obcasie.",
-    },
-    moods: ["pewna-siebie", "minimalizm", "nowoczesna-elegancja"],
-    seasons: ["caloroczna", "jesien-zima", "wiosna-lato"],
-    cutHighlights: ["Taliowana marynarka", "Wysoki stan spodni", "Jedwabny top V"],
-    items: {
-      main: "Grafitowy garnitur damski + jedwabny top ivory",
-      bag: "Czarna skórzana torebka strukturalna",
-      jewelry: "Minimalistyczne kolczyki i oprawki biznesowe",
-    },
-    colorLabel: "Grafit / Śmietanka / Czerń",
-    fabricNote: "Oddychająca wełna z wiskozą, odporna na zagniecenia w podróży.",
-    arAccessories: [AR_BAG_NOIR, AR_GLASSES_NOIR],
-  },
-  {
-    id: "rose-quartz-blazer",
-    name: "Blush Blazer Dress",
-    tagline: "Dwurzędowa sukienka-marynarka w przydymionym różu z czarnym paskiem",
-    collection: "Biznes & Koktajl",
-    image: "/images/capsules/rose-quartz-blazer.jpg",
-    price4Days: 129,
-    retailReference: 760,
-    occasions: ["biznes", "obrona-delegacja", "wesele-gala"],
-    bestBodyShapes: ["gruszka", "jablko", "petite"],
-    bodyShapeFitNote: {
-      klepsydra: "Skórzany pasek w talii akcentuje proporcje sylwetki.",
-      gruszka: "Konstrukcja ramion i klapy przyciągają uwagę do górnej partii.",
-      prostokat: "Dwurzędowe zapięcie i pasek budują wyraźne wcięcie w talii.",
-      jablko: "Dekolt V i długość nad kolano eksponują zgrabne nogi.",
-      petite: "Zwarta, krótsza forma perfekcyjnie leży na niższym wzroście.",
-    },
-    moods: ["pewna-siebie", "nowoczesna-elegancja"],
+const COLLECTION_NAMES: Record<OccasionId, string> = {
+  studniowka: "Studniówka i bal",
+  "wesele-gala": "Wesele i gala",
+  biznes: "Spotkanie biznesowe",
+  "obrona-delegacja": "Obrona i wyjazd",
+};
+
+function buildFitNotes(
+  bestShapes: BodyShapeId[],
+  profile: ModelProfile
+): Record<BodyShapeId, string> {
+  const sizeHint =
+    profile === "curvy-xl"
+      ? "Krój skalibrowany pod rozmiary L–XL daje swobodę i pewnie modeluje krągłości."
+      : profile === "petite"
+        ? "Skala petite zachowuje lekkie proporcje bez skracania długości."
+        : "Wyważona konstrukcja kroju płynnie pracuje w ruchu.";
+
+  return {
+    klepsydra: bestShapes.includes("klepsydra")
+      ? `Podkreśla naturalne wcięcie w talii i proporcje ramion oraz bioder. ${sizeHint}`
+      : `Miękka linia dobrze układa się na talii — świetnie komponuje się z paskiem. ${sizeHint}`,
+    gruszka: bestShapes.includes("gruszka")
+      ? `Równoważy linię ramion z pełniejszymi biodrami i wysmukla sylwetkę. ${sizeHint}`
+      : `Zapewnia swobodę w linii bioder oraz lekki akcent w górnej partii. ${sizeHint}`,
+    prostokat: bestShapes.includes("prostokat")
+      ? `Modeluje talię dzięki cięciom, strukturze ramion lub drapowaniu. ${sizeHint}`
+      : `Tworzy nowoczesną, dopracowaną linię z delikatnym zaznaczeniem pasa. ${sizeHint}`,
+    jablko: bestShapes.includes("jablko")
+      ? `Pionowe linie i dopracowany dekolt optycznie wydłużają sylwetkę. ${sizeHint}`
+      : `Lekka konstrukcja materiału daje komfort w talii i eksponuje nogi. ${sizeHint}`,
+    petite: bestShapes.includes("petite")
+      ? `Idealna proporcja dla drobnej sylwetki — optycznie dodaje kilku centymetrów. ${sizeHint}`
+      : `W połączeniu z obcasem buduje długą, smukłą linię. ${sizeHint}`,
+  };
+}
+
+export const CAPSULES: Capsule[] = CAPSULE_SEEDS.map((seed) => {
+  const bagItem =
+    seed.arBagType === "blush"
+      ? "Pudroworóżowa satynowa kopertówka ze srebrnym zapięciem"
+      : "Czarna minimalistyczna torebka skórzana ze srebrnym detalem";
+
+  const jewelryItem =
+    seed.occasion === "studniowka" || seed.occasion === "wesele-gala"
+      ? "Delikatne srebrne kolczyki i subtelna bransoletka wieczorowa"
+      : "Minimalistyczne kolczyki-sztyfty i oprawki Cat-Eye";
+
+  const arAccessories: AccessoryOverlay[] =
+    seed.arBagType === "blush"
+      ? [AR_BAG_BLUSH, AR_GLASSES_NOIR, AR_BAG_NOIR]
+      : [AR_BAG_NOIR, AR_GLASSES_NOIR, AR_BAG_BLUSH];
+
+  return {
+    id: seed.id,
+    name: seed.name,
+    tagline: seed.tagline,
+    collection: COLLECTION_NAMES[seed.occasion],
+    occasion: seed.occasion,
+    modelProfile: seed.modelProfile,
+    modelProfileLabel: MODEL_PROFILE_LABELS[seed.modelProfile],
+    image: seed.image,
+    price4Days: seed.price4Days,
+    retailReference: seed.retailReference,
+    bestBodyShapes: seed.bestBodyShapes,
+    bodyShapeFitNote: buildFitNotes(seed.bestBodyShapes, seed.modelProfile),
+    moods: seed.moods,
     seasons: ["caloroczna", "wiosna-lato", "jesien-zima"],
-    cutHighlights: ["Dwurzędowy krój", "Czarny pasek w talii", "Dekolt V"],
     items: {
-      main: "Sukienka-marynarka w przydymionym różu z paskiem",
-      bag: "Czarna minimalistyczna torebka ze srebrnym zapięciem",
-      jewelry: "Subtelne kolczyki + nowoczesne okulary Cat-Eye",
+      main: seed.mainItem,
+      bag: bagItem,
+      jewelry: jewelryItem,
     },
-    colorLabel: "Przydymiony róż / Czerń",
-    fabricNote: "Garniturowa tkanina o matowym splocie — trzyma formę cały dzień.",
-    arAccessories: [AR_BAG_NOIR, AR_GLASSES_NOIR, AR_BAG_BLUSH],
-  },
-  {
-    id: "silver-mist-midi",
-    name: "Silver Mist Satin",
-    tagline: "Satynowa sukienka kopertowa midi w chłodnej szarości z pudrowym akcentem",
-    collection: "Wesele & Gala",
-    image: "/images/capsules/silver-mist-midi.jpg",
-    price4Days: 135,
-    retailReference: 790,
-    occasions: ["wesele-gala", "studniowka"],
-    bestBodyShapes: ["gruszka", "klepsydra", "jablko"],
-    bodyShapeFitNote: {
-      klepsydra: "Kopertowe wiązanie dopasowuje talię co do centymetra.",
-      gruszka: "Miękko spływający dół midi nie opina bioder.",
-      prostokat: "Wiązanie z boku tworzy subtelną asymetrię i wcięcie.",
-      jablko: "Kopertowy dekolt V wysmukla górę i dodaje lekkości.",
-      petite: "Płynna linia midi z lekkim rozcięciem nie skraca sylwetki.",
-    },
-    moods: ["nowoczesna-elegancja", "minimalizm", "wieczorowy-blask"],
-    seasons: ["wiosna-lato", "caloroczna"],
-    cutHighlights: ["Kopertowy dekolt V", "Wiązanie w talii", "Chłodna satyna"],
-    items: {
-      main: "Kopertowa sukienka midi z jedwabistej satyny",
-      bag: "Pudroworóżowa kopertówka ze srebrnym zapięciem",
-      jewelry: "Delikatne srebrne kolczyki",
-    },
-    colorLabel: "Srebrzysta szarość / Jasny róż",
-    fabricNote: "Lejąca satyna wiskozowa o chłodnym, szlachetnym połysku.",
-    arAccessories: [AR_BAG_BLUSH, AR_GLASSES_NOIR],
-  },
-  {
-    id: "ivory-tailored-set",
-    name: "Pearl Gray Tailored",
-    tagline: "Jasnoszary komplet z krótkim żakietem na perłowe guziki i spodniami z zakładkami",
-    collection: "Obrona & Biznes",
-    image: "/images/capsules/ivory-tailored-set.jpg",
-    price4Days: 119,
-    retailReference: 840,
-    occasions: ["obrona-delegacja", "biznes"],
-    bestBodyShapes: ["petite", "prostokat", "gruszka"],
-    bodyShapeFitNote: {
-      klepsydra: "Krótki żakiet kończy się w talii, akcentując proporcje.",
-      gruszka: "Jasna góra z perłowymi detalami rozświetla ramiona i twarz.",
-      prostokat: "Zakładki przy pasie i krótki żakiet budują kobiecą linię X.",
-      jablko: "Pionowa linia spodni i lekka konstrukcja żakietu wysmuklają.",
-      petite: "Krótszy żakiet + wysoki stan optycznie wydłużają nogi.",
-    },
-    moods: ["minimalizm", "nowoczesna-elegancja", "pewna-siebie"],
-    seasons: ["wiosna-lato", "caloroczna"],
-    cutHighlights: ["Krótki żakiet", "Spodnie z zakładkami", "Perłowe guziki"],
-    items: {
-      main: "Jasnoszary żakiet + spodnie z wysokim stanem",
-      bag: "Czarna geometryczna torebka skórzana",
-      jewelry: "Minimalistyczne sztyfty z perłą",
-    },
-    colorLabel: "Jasna szarość / Czerń / Perła",
-    fabricNote: "Miękka tkanina kostiumowa z elastanem — idealna na wyjazd i obronę.",
-    arAccessories: [AR_BAG_NOIR, AR_GLASSES_NOIR],
-  },
-  {
-    id: "blush-tulle-dream",
-    name: "Blush Tulle Atelier",
-    tagline: "Zwiewna suknia tiulowa w jasnym różu z satynową taśmą w talii",
-    collection: "Studniówka",
-    image: "/images/capsules/blush-tulle-dream.jpg",
-    price4Days: 159,
-    retailReference: 960,
-    occasions: ["studniowka", "wesele-gala"],
-    bestBodyShapes: ["gruszka", "prostokat", "petite"],
-    bodyShapeFitNote: {
-      klepsydra: "Satynowa taśma wyraźnie zbiera i podkreśla talię.",
-      gruszka: "Rozkloszowana litera A lekko opływa biodra i świetnie pracuje w ruchu.",
-      prostokat: "Kopertowa góra i warstwowy tiul nadają kobiecych proporcji.",
-      jablko: "Wyższe odcięcie i dekolt V odciążają środkową partię sylwetki.",
-      petite: "Asymetryczne warstwy tiulu dodają lekkości bez ciężkości.",
-    },
-    moods: ["wieczorowy-blask", "nowoczesna-elegancja"],
-    seasons: ["caloroczna", "wiosna-lato", "jesien-zima"],
-    cutHighlights: ["Krój litery A", "Satynowa talia", "Warstwowy tiul francuski"],
-    items: {
-      main: "Suknia tiulowa Blush Atelier z satynową podszewką",
-      bag: "Satynowa kopertówka w odcieniu pudrowego różu",
-      jewelry: "Drobne wiszące kolczyki w tonacji srebra",
-    },
-    colorLabel: "Jasny róż / Perłowa szarość",
-    fabricNote: "Miękki tiul francuski na oddychającej wiskozowej podszewce.",
-    arAccessories: [AR_BAG_BLUSH, AR_GLASSES_NOIR],
-  },
-  {
-    id: "smart-noir-boucle",
-    name: "Noir & Bouclé Paris",
-    tagline: "Czarna sukienka ołówkowa + krótki żakiet bouclé w szaro-różowym melanżu",
-    collection: "Obrona & Spotkanie",
-    image: "/images/capsules/smart-noir-boucle.jpg",
-    price4Days: 109,
-    retailReference: 720,
-    occasions: ["obrona-delegacja", "biznes"],
-    bestBodyShapes: ["klepsydra", "jablko", "petite"],
-    bodyShapeFitNote: {
-      klepsydra: "Ołówkowa baza i krótki żakiet eksponują linię talii.",
-      gruszka: "Strukturalny żakiet bouclé optycznie wyrównuje ramiona z biodrami.",
-      prostokat: "Kontrastowy podział góra–dół naturalnie modeluje sylwetkę.",
-      jablko: "Czarny pion sukienki pod rozpiętym żakietem wysmukla figurę.",
-      petite: "Krótki żakiet zachowuje lekkie, nowoczesne proporcje.",
-    },
-    moods: ["minimalizm", "nowoczesna-elegancja", "pewna-siebie"],
-    seasons: ["jesien-zima", "caloroczna"],
-    cutHighlights: ["Krótki żakiet bouclé", "Czarna baza ołówkowa", "Paryski szyk"],
-    items: {
-      main: "Czarna sukienka midi + żakiet bouclé w melanżu szaro-różowym",
-      bag: "Czarna skórzana torebka strukturalna",
-      jewelry: "Klasyczne srebrne kolczyki-kółka",
-    },
-    colorLabel: "Czerń / Szaro-różowy melanż",
-    fabricNote: "Szlachetna dzianina wiskozowa i miękkie bouclé — na formalne okazje.",
-    arAccessories: [AR_BAG_NOIR, AR_GLASSES_NOIR],
-  },
-];
+    colorLabel: seed.colorLabel,
+    fabricNote:
+      seed.occasion === "biznes" || seed.occasion === "obrona-delegacja"
+        ? "Oddychająca tkanina krawiecka odporna na zagniecenia — komfort przez cały dzień."
+        : "Szlachetna tkanina wieczorowa na miękkiej podszewce — płynny ruch i lekkość.",
+    arAccessories,
+  };
+});
