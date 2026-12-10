@@ -67,3 +67,21 @@ Ten plik dokumentuje jawność współpracy zespołu z narzędziami AI na kursie
 - **Weryfikacja i decyzja człowieka:**
   - Użytkownik ocenił wersję v1 jako zbyt szablonową („slop”) i zdecydował o przejściu na realistyczne wizualia, modernistyczny minimalizm z różowym akcentem oraz jedno spójne flow bez scrollowanej strony.
   - Oczekiwanie na zatwierdzenie nowego 5-punktowego planu realizacji.
+
+### 11.12.2026 · Bramka G2–G3 · Realizacja v2: realistyczna sesja lookbookowa, przezroczyste AR PNG i 4-krokowe modernistyczne flow
+- **Osoba prowadząca sesję:** Użytkownik repozytorium (w imieniu Zespołu 56)
+- **Narzędzie / model AI:** Antigravity + `image-generator` (Nano Banana)
+- **Cel:** Wdrożenie zatwierdzonego 5-punktowego planu przebudowy („unslop”) — realistyczne zdjęcia ubrań i dodatków zamiast SVG, realistyczne Studio & AR zamiast kręcącego się rysunku i kwadratu oraz jedno spójne, 4-krokowe flow bez scrollowania długiej strony.
+- **Co zrobiło AI:**
+  - Wygenerowało 8 spójnych, studyjnych fotografii lookbookowych (`public/images/capsules/*.jpg`) w jednolitym minimalistycznym świetle dla wszystkich 8 kapsuł kobiecych oraz zoptymalizowało je lokalnie przez `sharp`.
+  - Wygenerowało 3 fotorealistyczne dodatki na białym tle i wycięło je lokalnie do prawdziwych, przezroczystych plików PNG z kanałem alfa (`public/images/accessories/bag-blush.png`, `bag-noir.png`, `glasses-noir.png`). (Uwaga: próba wygenerowania osobnego zdjęcia kolczyków perłowych napotkała limit zapytań HTTP 429 — w AR użyto 3 w pełni gotowych, wyciętych dodatków PNG.)
+  - Usunęło stare komponenty oparte na ilustracjach SVG (`CapsuleIllustration.tsx` i stare sekcje scrollowane) i przebudowało całą aplikację na jedno spójne, 4-krokowe modernistyczne flow: `Header.tsx` (czarny nagłówek `DRESSBOX` + stepper 01–04 + przełącznik AI), `StepOccasion.tsx` (prompt AI + 4 różowo-szare okienka okazji z miniaturami), `StepSilhouette.tsx` (sylwetka, wzrost, marka/rozmiar, budżet), ekran analizy AI, `StepResults.tsx` (3 realistyczne kreacje + „Dlaczego?” + neutralny katalog przy wyłączonej personalizacji) oraz `StepCheckout.tsx` (symulacja 4 dni bez płatności i danych osobowych).
+  - Zbudowało `FittingStudioModal.tsx` — realistyczne Studio stylizacji (zbliżenia 1×/1.65×/2.25×, podgląd realnego dodatku, analiza kroju pod sylwetkę) oraz AR „Zobacz u siebie” z kamerą/zdjęciem/lookbookiem i przezroczystym, przeciąganym, skalowanym i obracanym PNG dodatku.
+  - Zaktualizowało `ASSETS.md`, `CLAUDE.md` (dziennik decyzji) oraz zweryfikowało projekt przez `npm run lint`, `tsc --noEmit` i statyczny eksport produkcyjny.
+- **Czego AI NIE zrobiło:**
+  - Nie wygenerowało czwartego dodatku AR (kolczyków perłowych) z powodu wyczerpania chwilowego limitu generatora obrazów (429) — dostępne są 3 realistyczne, wycięte dodatki (2 torebki i okulary).
+  - Nie podłączyło zewnętrznych płatnych silników VTO/API ani prawdziwych płatności (wszystko działa 100% lokalnie i bez kluczy API).
+  - Nie wykonało `git commit` ani `git push`.
+- **Weryfikacja i decyzja człowieka:**
+  - Użytkownik zatwierdził 5-punktowy plan („lets's go!”).
+  - Do oceny użytkownika i zespołu po uruchomieniu `npm run dev`: spójność modernistycznego stylu, realizm fotografii i dodatków AR oraz wygoda 4-krokowego flow na telefonie (`375 px`).

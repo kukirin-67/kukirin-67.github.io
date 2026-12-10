@@ -1,14 +1,14 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { CapsuleGrid } from "@/components/CapsuleGrid";
-import { Header } from "@/components/Header";
-import { RentalCheckoutDemo } from "@/components/RentalCheckoutDemo";
-import { SizeMatcher } from "@/components/SizeMatcher";
-import { StylistEntry } from "@/components/StylistEntry";
-import { VirtualTryOn } from "@/components/VirtualTryOn";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { FittingStudioModal } from "@/components/FittingStudioModal";
+import { FlowStep, Header } from "@/components/Header";
+import { StepCheckout } from "@/components/StepCheckout";
+import { StepOccasion } from "@/components/StepOccasion";
+import { StepResults } from "@/components/StepResults";
+import { StepSilhouette } from "@/components/StepSilhouette";
 import { WhyThisModal } from "@/components/WhyThisModal";
-import { ChatMessage, INITIAL_CHAT_MESSAGES } from "@/lib/chat-stylist";
+import { MoodId, OccasionId } from "@/data/capsules";
 import {
   DEFAULT_PREFERENCES,
   ScoredCapsule,
@@ -17,17 +17,35 @@ import {
 } from "@/lib/personalization";
 import { calculateRecommendedSize } from "@/lib/sizing";
 
+const STEP_ORDER: FlowStep[] = ["occasion", "silhouette", "results", "checkout"];
+
 export default function Home() {
+  const [currentStep, setCurrentStep] = useState<FlowStep>("occasion");
+  const [maxReachedIndex, setMaxReachedIndex] = useState(0);
+  const [isAnalyzing, setIsAnalyzing] = useState(false);
+
   const [preferences, setPreferences] =
     useState<UserPreferences>(DEFAULT_PREFERENCES);
   const [personalizationEnabled, setPersonalizationEnabled] = useState(true);
-  const [chatMessages, setChatMessages] = useState<ChatMessage[]>(
-    INITIAL_CHAT_MESSAGES
-  );
 
+  const [aiSummaryNote, setAiSummaryNote] = useState<string | null>(null);
+  const [aiDetectedTags, setAiDetectedTags] = useState<string[]>([]);
+
+  const [selectedCapsuleId, setSelectedCapsuleId] = useState<string | null>(
+    null
+  );
   const [whyItem, setWhyItem] = useState<ScoredCapsule | null>(null);
-  const [tryOnItem, setTryOnItem] = useState<ScoredCapsule | null>(null);
-  const [checkoutItem, setCheckoutItem] = useState<ScoredCapsule | null>(null);
+  const [studioItem, setStudioItem] = useState<ScoredCapsule | null>(null);
+
+  const analyzeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (analyzeTimerRef.current) {
+        clearTimeout(analyzeTimerRef.current);
+      }
+    };
+  }, []);
 
   const sizeRecommendation = useMemo(
     () =>
@@ -50,123 +68,164 @@ export default function Home() {
     [preferences, personalizationEnabled]
   );
 
+  const checkoutItem = useMemo(() => {
+    if (!selectedCapsuleId) return rankedCapsules[0] ?? null;
+    return (
+      rankedCapsules.find((entry) => entry.capsule.id === selectedCapsuleId) ??
+      rankedCapsules[0] ??
+      null
+    );
+  }, [rankedCapsules, selectedCapsuleId]);
+
+  function navigateTo(step: FlowStep) {
+    const idx = STEP_ORDER.indexOf(step);
+    setCurrentStep(step);
+    setMaxReachedIndex((prev) => Math.max(prev, idx));
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
   function handleUpdatePreferences(patch: Partial<UserPreferences>) {
     setPreferences((prev) => ({ ...prev, ...patch }));
   }
 
-  function handleAddMessages(userMsg: ChatMessage, aiMsg: ChatMessage) {
-    setChatMessages((prev) => [...prev, userMsg, aiMsg]);
+  function handleApplyAiPrompt(
+    updates: Partial<UserPreferences>,
+    reply: string,
+    tags: string[]
+  ) {
+    if (Object.keys(updates).length > 0) {
+      setPreferences((prev) => ({ ...prev, ...updates }));
+    }
+    setAiSummaryNote(reply);
+    setAiDetectedTags(tags);
+    setMaxReachedIndex((prev) => Math.max(prev, 1));
   }
 
-  function scrollToElement(id: string) {
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth" });
+  function handleSelectOccasion(occasion: OccasionId, autoMood: MoodId) {
+    setPreferences((prev) => ({
+      ...prev,
+      occasion,
+      mood: autoMood,
+    }));
+    navigateTo("silhouette");
+  }
+
+  function handleRunAiMatching() {
+    if (!personalizationEnabled) {
+      navigateTo("results");
+      return;
     }
+
+    setIsAnalyzing(true);
+    if (analyzeTimerRef.current) {
+      clearTimeout(analyzeTimerRef.current);
+    }
+    analyzeTimerRef.current = setTimeout(() => {
+      setIsAnalyzing(false);
+      navigateTo("results");
+    }, 680);
+  }
+
+  function handleSelectForCheckout(item: ScoredCapsule) {
+    setSelectedCapsuleId(item.capsule.id);
+    navigateTo("checkout");
+  }
+
+  function handleStartOver() {
+    setSelectedCapsuleId(null);
+    setAiSummaryNote(null);
+    setAiDetectedTags([]);
+    setCurrentStep("occasion");
+    setMaxReachedIndex(0);
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-white text-[#141417]">
+    <div className="flex min-h-screen flex-col bg-white text-[#141418]">
       <Header
+        currentStep={currentStep}
+        maxReachedStepIndex={maxReachedIndex}
         personalizationEnabled={personalizationEnabled}
+        onSelectStep={navigateTo}
         onTogglePersonalization={() =>
           setPersonalizationEnabled((prev) => !prev)
         }
-        onResetToTop={() => window.scrollTo({ top: 0, behavior: "smooth" })}
       />
 
-      <main className="flex-1">
-        <StylistEntry
-          preferences={preferences}
-          personalizationEnabled={personalizationEnabled}
-          messages={chatMessages}
-          onAddMessages={handleAddMessages}
-          onUpdatePreferences={handleUpdatePreferences}
-          onJumpToCapsules={() => scrollToElement("kapsuly")}
-        />
-
-        <SizeMatcher
-          preferences={preferences}
-          sizeRecommendation={sizeRecommendation}
-          onUpdatePreferences={handleUpdatePreferences}
-        />
-
-        <CapsuleGrid
-          rankedCapsules={rankedCapsules}
-          personalizationEnabled={personalizationEnabled}
-          onEnablePersonalization={() => setPersonalizationEnabled(true)}
-          onOpenWhyThis={(item) => setWhyItem(item)}
-          onOpenTryOn={(item) => setTryOnItem(item)}
-          onOpenCheckout={(item) => setCheckoutItem(item)}
-        />
-
-        {/* How DRESSBOX works strip */}
-        <section className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6">
-          <div className="pink-gray-tile rounded-3xl border border-[#e6d8e0] p-5 sm:p-7">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#66565f]">
-              Jak działa DRESSBOX?
-            </p>
-            <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
-              <div className="rounded-2xl bg-white/85 p-4 border border-white">
-                <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#111114] text-xs font-semibold text-white">
-                  1
-                </span>
-                <h3 className="mt-2.5 text-sm font-semibold text-[#111114]">
-                  Rozmowa z AI i dobór sylwetki
-                </h3>
-                <p className="mt-1 text-xs leading-relaxed text-[#555560]">
-                  Mówisz AI o studniówce, spotkaniu biznesowym czy gali —
-                  dostajesz 3 kompletne kapsuły dopasowane do figury i rozmiaru.
-                </p>
-              </div>
-              <div className="rounded-2xl bg-white/85 p-4 border border-white">
-                <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#111114] text-xs font-semibold text-white">
-                  2
-                </span>
-                <h3 className="mt-2.5 text-sm font-semibold text-[#111114]">
-                  Przymiarka 3D / AR u siebie
-                </h3>
-                <p className="mt-1 text-xs leading-relaxed text-[#555560]">
-                  Oglądasz krój na sylwetce i przymierzasz dodatki z kapsuły w
-                  kamerze telefonu lub na lokalnym zdjęciu.
-                </p>
-              </div>
-              <div className="rounded-2xl bg-white/85 p-4 border border-white">
-                <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#111114] text-xs font-semibold text-white">
-                  3
-                </span>
-                <h3 className="mt-2.5 text-sm font-semibold text-[#111114]">
-                  Odbiór i zwrot bez prania
-                </h3>
-                <p className="mt-1 text-xs leading-relaxed text-[#555560]">
-                  Odbierasz gotowe pudełko na 4 dni, błyszczysz na wydarzeniu i
-                  odsyłasz paczkomatem — bez stania w kolejkach i bez prania.
-                </p>
-              </div>
+      <main className="flex flex-1 flex-col">
+        {isAnalyzing ? (
+          <section className="animate-step mx-auto flex w-full max-w-md flex-1 flex-col items-center justify-center px-6 py-16 text-center">
+            <div className="mb-5 h-[2px] w-44 overflow-hidden rounded-full bg-[#ecebf0]">
+              <div className="animate-ai-scan h-full w-1/2 rounded-full bg-[#d88aa6]" />
             </div>
-          </div>
-        </section>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#686873]">
+              DRESSBOX AI
+            </p>
+            <h2 className="mt-2 text-lg font-medium text-[#0c0c0f]">
+              Dopasowuję 3 kreacje do Twojej sylwetki
+            </h2>
+            <p className="mt-1.5 text-xs text-[#686873]">
+              Analiza dress code’u okazji · kalibracja rozmiaru · dobór dodatków
+            </p>
+          </section>
+        ) : currentStep === "occasion" ? (
+          <StepOccasion
+            preferences={preferences}
+            personalizationEnabled={personalizationEnabled}
+            aiSummaryNote={aiSummaryNote}
+            aiDetectedTags={aiDetectedTags}
+            onApplyAiPrompt={handleApplyAiPrompt}
+            onSelectOccasion={handleSelectOccasion}
+            onProceedToSilhouette={() => navigateTo("silhouette")}
+            onSkipToResults={() => navigateTo("results")}
+          />
+        ) : currentStep === "silhouette" ? (
+          <StepSilhouette
+            preferences={preferences}
+            sizeRecommendation={sizeRecommendation}
+            onUpdatePreferences={handleUpdatePreferences}
+            onBack={() => navigateTo("occasion")}
+            onSubmitToResults={handleRunAiMatching}
+          />
+        ) : currentStep === "results" ? (
+          <StepResults
+            preferences={preferences}
+            rankedCapsules={rankedCapsules}
+            personalizationEnabled={personalizationEnabled}
+            onEnablePersonalization={() => setPersonalizationEnabled(true)}
+            onBackToSilhouette={() => navigateTo("silhouette")}
+            onOpenWhyThis={(item) => setWhyItem(item)}
+            onOpenFittingStudio={(item) => setStudioItem(item)}
+            onSelectForCheckout={handleSelectForCheckout}
+          />
+        ) : (
+          checkoutItem && (
+            <StepCheckout
+              item={checkoutItem}
+              onBackToResults={() => navigateTo("results")}
+              onStartOver={handleStartOver}
+            />
+          )
+        )}
       </main>
 
-      <footer className="mt-8 border-t border-[#eceaef] bg-[#111114] text-[#d4d4dc]">
-        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-6 text-xs sm:flex-row sm:items-center sm:justify-between sm:px-6">
-          <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.22em] text-white">
+      {/* Ultra-minimal single-line footer */}
+      <footer className="border-t border-[#efeff3] bg-white px-4 py-3 text-[11px] text-[#7a7a86] sm:px-6">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-1 text-center sm:flex-row sm:text-left">
+          <span>
+            <strong className="font-semibold tracking-[0.18em] text-[#0c0c0f]">
               DRESSBOX
-            </p>
-            <p className="mt-1 text-[#a8a8b4]">
-              Zespół 56 „Szafa na Okazję” · Prototyp edukacyjny (WZ UW)
-            </p>
-          </div>
-          <p className="max-w-md text-[11px] leading-relaxed text-[#a8a8b4] sm:text-right">
-            Prototyp nie zbiera danych osobowych i nie realizuje prawdziwych
-            płatności. Cała personalizacja AI oraz podgląd 3D/AR działają
-            lokalnie w przeglądarce.
-          </p>
+            </strong>{" "}
+            · Zespół 56 „Szafa na Okazję” (WZ UW)
+          </span>
+          <span>
+            Prototyp edukacyjny · Zero danych osobowych i brak prawdziwych
+            płatności
+          </span>
         </div>
       </footer>
 
-      {/* Interactive Modals */}
+      {/* Modals */}
       <WhyThisModal
         item={whyItem}
         personalizationEnabled={personalizationEnabled}
@@ -176,20 +235,15 @@ export default function Home() {
         }
       />
 
-      <VirtualTryOn
-        item={tryOnItem}
+      <FittingStudioModal
+        item={studioItem}
         bodyShape={preferences.bodyShape}
         heightCm={preferences.heightCm}
-        onClose={() => setTryOnItem(null)}
+        onClose={() => setStudioItem(null)}
         onProceedToCheckout={(selected) => {
-          setTryOnItem(null);
-          setCheckoutItem(selected);
+          setStudioItem(null);
+          handleSelectForCheckout(selected);
         }}
-      />
-
-      <RentalCheckoutDemo
-        item={checkoutItem}
-        onClose={() => setCheckoutItem(null)}
       />
     </div>
   );
