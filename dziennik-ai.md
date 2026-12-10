@@ -99,3 +99,15 @@ Ten plik dokumentuje jawność współpracy zespołu z narzędziami AI na kursie
 - **Weryfikacja i decyzja człowieka:**
   - Użytkownik polecił usunąć branding UW/Zespołu 56 z aplikacji i naprawić publikację na GitHub Pages.
   - Do weryfikacji po wdrożeniu: otwarcie `https://kukirin-67.github.io/` i potwierdzenie, że ładuje się aplikacja DRESSBOX (bez `README.md` i bez oznaczeń UW).
+
+### 11.12.2026 · Bramka G2–G3 · Decyzja o rozbudowie katalogu do 120 unikalnych stylizacji (30 na okazję) i pełnej reprezentacji sylwetek oraz rozmiarów
+- **Osoba prowadząca sesję:** Użytkownik repozytorium
+- **Narzędzie / model AI:** Antigravity
+- **Cel:** Rozdzielenie kolekcji między okazjami (ok. 30 unikalnych stylizacji dla każdej z 4 okazji = 120 różnych stylizacji bez powtarzania sukienek między studniówką a galą) oraz wprowadzenie autentycznej reprezentacji sylwetek i rozmiarów na zdjęciach (petite, mid-size, plus-size / curvy L–XL dla m.in. sylwetki gruszki XL).
+- **Co zrobiło AI:**
+  - Zaprojektowało 5-punktowy plan rozbudowy katalogu, algorytmu dopasowania AI pod kategorię sylwetki + rozmiaru (`XS–S`, `M`, `L–XL`, `Petite`) oraz pozyskania szerokiej bazy realnych, różnorodnych fotografii na otwartej licencji (Pexels / Unsplash — ponieważ generator obrazów AI ma obecnie 5-godzinny limit zapytań `HTTP 429`).
+- **Czego AI NIE zrobiło:**
+  - Nie pobrało jeszcze nowych zdjęć ani nie przebudowało jeszcze katalogu — oczekuje na zatwierdzenie planu i źródła fotografii przez człowieka.
+- **Weryfikacja i decyzja człowieka:**
+  - Użytkownik zdecydował o rozbudowie kolekcji do ok. 30 unikalnych stylizacji na każdą okazję oraz pełnej różnorodności ciał i rozmiarów na zdjęciach.
+  - Oczekiwanie na akceptację 5-punktowego planu.
