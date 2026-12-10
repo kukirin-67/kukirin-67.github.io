@@ -21,12 +21,6 @@ interface StepOccasionProps {
   onSkipToResults: () => void;
 }
 
-const EXAMPLE_PROMPTS = [
-  "Studniówka, sylwetka gruszka, rozmiar XL",
-  "Wesele i gala, petite 158 cm, do 160 zł",
-  "Spotkanie biznesowe, rozmiar L, minimalizm",
-];
-
 export function StepOccasion({
   preferences,
   personalizationEnabled,
@@ -39,17 +33,13 @@ export function StepOccasion({
 }: StepOccasionProps) {
   const [query, setQuery] = useState("");
 
-  function processPrompt(raw: string) {
-    const trimmed = raw.trim();
+  function handleSubmit(e: FormEvent) {
+    e.preventDefault();
+    const trimmed = query.trim();
     if (!trimmed) return;
     const result = analyzeStylistMessage(trimmed, preferences);
     onApplyAiPrompt(result.updates, result.reply, result.detectedTags);
     setQuery("");
-  }
-
-  function handleSubmit(e: FormEvent) {
-    e.preventDefault();
-    processPrompt(query);
   }
 
   function defaultMoodForOccasion(id: OccasionId): MoodId {
@@ -60,97 +50,63 @@ export function StepOccasion({
   }
 
   return (
-    <section className="animate-step mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-4 py-6 sm:px-6 sm:py-10">
-      {/* Editorial Fashion Campaign Header */}
-      <div className="mx-auto w-full max-w-3xl text-center">
-        <div className="inline-flex items-center gap-2.5 text-[10px] font-semibold uppercase tracking-[0.26em] text-[#6c6c77]">
-          <span className="h-[1px] w-5 bg-[#e8afc4]" />
-          <span>DRESSBOX Atelier · Stylistka AI dla Kobiet</span>
-          <span className="h-[1px] w-5 bg-[#e8afc4]" />
+    <section className="animate-step mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-4 py-8 sm:px-8 sm:py-10">
+      {/* Bold Architectural Brand Statement + Minimal AI Line */}
+      <div className="mb-8 flex flex-col gap-6 border-b border-[#e6e5ea] pb-7 lg:flex-row lg:items-end lg:justify-between">
+        <div>
+          <p className="text-[10px] font-semibold uppercase tracking-[0.34em] text-[#70707a]">
+            DRESSBOX · ATELIER AI DLA KOBIET
+          </p>
+          <h1 className="font-display mt-2 text-4xl font-normal leading-[1.02] tracking-[-0.01em] text-[#0a0a0d] sm:text-6xl">
+            Na jaką okazję{" "}
+            <span className="italic text-[#2b2226]">się szykujesz?</span>
+          </h1>
         </div>
 
-        <h1 className="font-display mt-3.5 text-3xl font-normal leading-[1.08] tracking-[-0.01em] text-[#0a0a0d] sm:text-5xl">
-          Na jaką okazję tworzymy Twoją{" "}
-          <span className="italic text-[#2c2529]">stylizację?</span>
-        </h1>
-        <p className="mx-auto mt-3 max-w-xl text-xs leading-relaxed text-[#6c6c77] sm:text-sm">
-          Powiedz AI o swoim wydarzeniu lub otwórz jedną z czterech kuratorskich
-          szaf. W kolejnym kroku skalibrujemy krój do Twojej sylwetki i
-          rozmiaru.
-        </p>
-
-        {/* Architectural DRESSBOX AI Concierge Prompt Bar */}
-        <form onSubmit={handleSubmit} className="mt-6">
-          <div className="flex items-center gap-2 rounded-xl border border-[#dfdde3] bg-[#f8f8fa] p-1.5 transition duration-200 focus-within:border-[#0a0a0d] focus-within:bg-white focus-within:shadow-[0_0_0_3px_rgba(232,175,196,0.22)]">
-            <span
-              className="ml-2 flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[#0a0a0d] text-[10px] font-semibold tracking-[0.14em] text-white"
-              aria-hidden="true"
-            >
-              AI
-            </span>
+        {/* Ultra-clean hairline AI input */}
+        <form onSubmit={handleSubmit} className="w-full lg:max-w-md">
+          <div className="flex items-center gap-3 border-b border-[#0a0a0d] pb-2">
+            <span className="h-2 w-2 shrink-0 bg-[#e8afc4]" aria-hidden="true" />
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Opisz wyjście, sylwetkę i rozmiar — np. studniówka, gruszka XL, do 170 zł..."
-              className="min-w-0 flex-1 bg-transparent px-2 py-2 text-xs text-[#0a0a0d] placeholder:text-[#8a8a96] focus:outline-none sm:text-sm"
+              placeholder="Zapytaj AI, np. studniówka, gruszka XL..."
+              className="min-w-0 flex-1 bg-transparent text-xs text-[#0a0a0d] placeholder:text-[#8e8e98] focus:outline-none sm:text-sm"
             />
             <button
               type="submit"
-              className="shrink-0 rounded-lg bg-[#0a0a0d] px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-white transition hover:bg-[#23232a]"
+              className="shrink-0 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#0a0a0d] transition hover:text-[#c9819c]"
             >
-              Analizuj
+              OK →
             </button>
           </div>
         </form>
-
-        {/* Subtle Whisper Prompts */}
-        <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
-          {EXAMPLE_PROMPTS.map((example) => (
-            <button
-              key={example}
-              type="button"
-              onClick={() => processPrompt(example)}
-              className="rounded-sm border border-[#eae8ee] bg-white px-3 py-1 text-[11px] text-[#5e5e69] transition hover:border-[#e8afc4] hover:bg-[#faf4f7] hover:text-[#0a0a0d]"
-            >
-              {example}
-            </button>
-          ))}
-        </div>
-
-        {/* Live AI Concierge Synthesis Response */}
-        {aiSummaryNote && (
-          <div className="mt-4 flex flex-col items-center justify-between gap-3 rounded-xl border border-[#e7d6df] border-l-2 border-l-[#e8afc4] bg-[#faf5f7] px-4 py-3 text-left sm:flex-row">
-            <div className="min-w-0">
-              <p className="text-xs leading-relaxed text-[#1a1a1f]">
-                {aiSummaryNote}
-              </p>
-              {aiDetectedTags.length > 0 && (
-                <div className="mt-1.5 flex flex-wrap gap-1.5">
-                  {aiDetectedTags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-sm border border-[#e6dbe0] bg-white px-2 py-0.5 text-[10px] font-medium uppercase tracking-[0.08em] text-[#3a363c]"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              )}
-            </div>
-            <button
-              type="button"
-              onClick={onProceedToSilhouette}
-              className="shrink-0 rounded-lg bg-[#0a0a0d] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-white transition hover:bg-[#23232a]"
-            >
-              Sylwetka →
-            </button>
-          </div>
-        )}
       </div>
 
-      {/* 4 Architectural Blush-Gray Occasion Editions */}
-      <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {/* Minimal AI confirmation strip if user typed a prompt */}
+      {aiSummaryNote && (
+        <div className="mb-6 flex flex-col items-start justify-between gap-3 border-l-2 border-[#e8afc4] bg-[#faf4f7] px-4 py-3 sm:flex-row sm:items-center">
+          <div className="text-xs text-[#111114]">
+            <span>{aiSummaryNote}</span>
+            {aiDetectedTags.length > 0 && (
+              <span className="ml-2 text-[11px] text-[#6c6c77]">
+                ({aiDetectedTags.join(" · ")})
+              </span>
+            )}
+          </div>
+          <button
+            type="button"
+            onClick={onProceedToSilhouette}
+            className="shrink-0 bg-[#0a0a0d] px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-white"
+          >
+            Dalej →
+          </button>
+        </div>
+      )}
+
+      {/* 4 Monumental Sharp-Edged Pink-Gray Occasion Posters */}
+      <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
         {OCCASION_CARDS.map((card) => {
           const isSelected = preferences.occasion === card.id;
           return (
@@ -160,74 +116,47 @@ export function StepOccasion({
               onClick={() =>
                 onSelectOccasion(card.id, defaultMoodForOccasion(card.id))
               }
-              className={`group relative flex items-stretch justify-between overflow-hidden rounded-xl border text-left transition duration-300 ${
+              className={`group flex flex-col overflow-hidden border text-left transition duration-300 ${
                 isSelected
-                  ? "occasion-surface-active border-[#0a0a0d] shadow-xs"
-                  : "occasion-surface border-[#e8e3e6] hover:border-[#0a0a0d]/45 hover:-translate-y-0.5"
+                  ? "border-[#0a0a0d]"
+                  : "border-[#e6e5ea] hover:border-[#0a0a0d]"
               }`}
             >
-              <div className="flex flex-1 flex-col justify-between p-4">
-                <div>
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#7a6b73]">
-                      ED. {card.code}
-                    </span>
-                    <span
-                      className={`h-1.5 w-1.5 rounded-full transition ${
-                        isSelected
-                          ? "bg-[#d688a4]"
-                          : "bg-[#d8cfd4] group-hover:bg-[#e8afc4]"
-                      }`}
-                    />
-                  </div>
-                  <h2 className="font-display mt-3 text-[21px] font-medium leading-tight text-[#0a0a0d]">
-                    {card.title}
-                  </h2>
-                  <p className="mt-1.5 text-[11px] leading-relaxed text-[#5f5b63]">
-                    {card.subtitle}
-                  </p>
-                </div>
-
-                <div className="mt-4 flex items-center justify-between border-t border-black/[0.07] pt-2.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#0a0a0d]">
-                  <span className="text-[#6f6168]">{card.countLabel}</span>
-                  <span className="transition-transform group-hover:translate-x-1">
-                    →
-                  </span>
-                </div>
-              </div>
-
-              <div className="relative w-24 shrink-0 overflow-hidden bg-[#ededf0] sm:w-28">
+              <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#f1f1f4]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={assetPath(card.previewImage)}
                   alt={card.title}
-                  className="h-full w-full object-cover object-top transition duration-700 group-hover:scale-105"
+                  className="h-full w-full object-cover object-top transition duration-700 group-hover:scale-[1.04]"
                 />
+              </div>
+
+              <div className="occasion-panel flex items-baseline justify-between gap-2 px-3.5 py-3.5 sm:px-4 sm:py-4">
+                <div>
+                  <span className="block font-mono text-[10px] tracking-[0.2em] text-[#7a6871]">
+                    {card.code}
+                  </span>
+                  <h2 className="font-display mt-0.5 text-lg font-medium leading-tight text-[#0a0a0d] sm:text-2xl">
+                    {card.title}
+                  </h2>
+                </div>
+                <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.14em] text-[#6d6268] transition-transform group-hover:translate-x-1">
+                  30 →
+                </span>
               </div>
             </button>
           );
         })}
       </div>
 
-      {/* Subtle Maison Signature Promise Bar */}
-      <div className="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 border-t border-[#efeff3] pt-4 text-[10px] font-medium uppercase tracking-[0.18em] text-[#7c7c88]">
-        <span>120 unikalnych kreacji</span>
-        <span className="hidden text-[#e8afc4] sm:inline">•</span>
-        <span>Reprezentacja Petite – XL</span>
-        <span className="hidden text-[#e8afc4] sm:inline">•</span>
-        <span>Studio & Przymiarka AR</span>
-        <span className="hidden text-[#e8afc4] sm:inline">•</span>
-        <span>Zwrot bez prania</span>
-      </div>
-
       {!personalizationEnabled && (
-        <div className="mt-4 flex justify-center">
+        <div className="mt-6 flex justify-end">
           <button
             type="button"
             onClick={onSkipToResults}
-            className="rounded-lg border border-[#d6d5dc] px-4 py-2 text-[11px] font-medium uppercase tracking-[0.14em] text-[#3b3b44] hover:border-[#0a0a0d] hover:text-[#0a0a0d]"
+            className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#0a0a0d] underline decoration-[#e8afc4] underline-offset-4"
           >
-            Przejdź prosto do neutralnego katalogu (120) →
+            Otwórz pełny katalog (120) →
           </button>
         </div>
       )}

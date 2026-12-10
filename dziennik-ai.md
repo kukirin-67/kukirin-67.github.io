@@ -154,3 +154,20 @@ Ten plik dokumentuje jawność współpracy zespołu z narzędziami AI na kursie
 - **Weryfikacja i decyzja człowieka:**
   - Użytkownik zaakceptował 5-punktowy plan (`let's go!`).
   - Do weryfikacji na żywo pod `https://kukirin-67.github.io/`: odbiór nowego logo, faviconu, typografii editorialowej i spójności całego 4-krokowego doświadczenia marki DRESSBOX.
+
+### 11.12.2026 · Bramka G3 · „Unslop” designu — radykalne uproszczenie UI i mocniejsza ekspozycja marki DRESSBOX
+- **Osoba prowadząca sesję:** Użytkownik repozytorium
+- **Narzędzie / model AI:** Antigravity
+- **Cel:** Usunięcie nadmiaru ramek, zaokrąglonych „pigułek”, zbędnych etykiet i naklejek ze zdjęć (odchudzenie interfejsu w duchu minimalistycznych marek modowych COS / Zara / Toteme) oraz znacznie silniejsze wyeksponowanie marki **DRESSBOX**.
+- **Co zrobiło AI:**
+  - Wzmocniło logotyp i monogram w `components/BrandLogo.tsx` (wyraźniejsze linie, szersze światło drukowanego `DRESSBOX`, większa obecność w czarnym nagłówku, na ekranie analizy AI, w karcie potwierdzenia pudełka oraz w nowej czarnej stopce marki w `app/page.tsx`).
+  - Przeszło na ostrą, architektoniczną geometrię (`0 px` zaokrągleń, płaskie linie podziału `1 px`, brak zagnieżdżonych boksów) w `app/globals.css`, `Header.tsx`, `StepOccasion.tsx`, `StepSilhouette.tsx`, `StepResults.tsx`, `StepCheckout.tsx`, `FittingStudioModal.tsx` i `WhyThisModal.tsx` (łącznie −545 linii zbędnego kodu UI).
+  - Oczyściło Krok 01 (usunięto marketingowe paski, przykładowe pigułki i opisy — zostały czyste pionowe plakaty 3:4 z różowo-szarym panelem na dole i jedną linią zapytania AI) oraz Krok 02 (płaski układ 2-kolumnowy: sylwetka po lewej, rozmiar/wzrost/marka po prawej, bez pod-boksów budżetu i nastroju).
+  - Oczyściło Lookbook w Kroku 03: zdjęto 3 z 4 naklejek z fotografii (został wyłącznie dyskretny wynik `%` AI, gdy personalizacja jest włączona), a 14-przyciskowy blok filtrów zastąpiono trzema lekkimi selektorami w jednej linii (`Okazja`, `Sylwetka`, `Rozmiar`) + przyciskiem `WSZYSTKIE 30`.
+  - Sprawdziło kod narzędziami `npm run lint` i `npx tsc --noEmit` (0 błędów) i opublikowało aktualizację na GitHub Pages (`https://kukirin-67.github.io/`).
+- **Czego AI NIE zrobiło:**
+  - Nie usuwało żadnej kluczowej funkcji produktu — 120 unikalnych stylizacji (po 30 na okazję), autentyczna reprezentacja sylwetek (`Petite`, `L–XL Curvy`, `XS–M`), przełącznik `AI WŁ./WYŁ.`, panel „Dlaczego to widzę?” oraz przymierzalnia AR działają bez zmian.
+  - Nie zmieniało plików zdjęć ani logiki danych w `data/` i `lib/`.
+- **Weryfikacja i decyzja człowieka:**
+  - Użytkownik poprosił o „unslop designu”, uproszczenie interfejsu, usunięcie zbędnych elementów i mocniejsze pokazanie brandingu.
+  - Do weryfikacji na żywo pod `https://kukirin-67.github.io/`: ocena wizualna czystości wszystkich 4 kroków na komputerze i telefonie (`375 px`) oraz siły ekspozycji logo `DRESSBOX`.

@@ -2,15 +2,13 @@
 
 :root {
   --maison-black: #0a0a0d;
-  --maison-ink: #121216;
+  --maison-ink: #111114;
   --maison-white: #ffffff;
-  --maison-stone-50: #f8f8f9;
-  --maison-stone-100: #f1f1f4;
-  --maison-stone-200: #e5e4e9;
-  --maison-muted: #6c6c77;
-  --maison-blush-soft: #faf2f5;
+  --maison-gray: #f4f4f6;
+  --maison-line: #e6e5ea;
+  --maison-muted: #70707a;
   --maison-blush: #e8afc4;
-  --maison-blush-deep: #c9819c;
+  --maison-blush-tint: #f8ecf1;
 }
 
 @theme inline {
@@ -30,63 +28,55 @@ body {
     sans-serif;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
 }
 
 .font-display {
   font-family: var(--font-cormorant), "Didot", "Bodoni MT", Georgia, serif;
 }
 
-/* Signature DRESSBOX blush-gray architectural card surface for occasions */
-.occasion-surface {
-  background: linear-gradient(135deg, #f6f6f8 0%, #f5f2f4 58%, #f9edf2 100%);
+/* Signature subtle pink-gray surface for occasion panels */
+.occasion-panel {
+  background: linear-gradient(180deg, #f3f2f4 0%, #f7edf1 100%);
 }
 
-.occasion-surface-active {
-  background: linear-gradient(135deg, #f2f1f4 0%, #f5e9ee 58%, #f7e1ea 100%);
-}
-
-/* Custom luxury range slider */
+/* Razor-thin luxury range slider */
 input[type="range"].maison-range {
   -webkit-appearance: none;
   appearance: none;
-  height: 2px;
-  background: #dcdbe2;
+  height: 1.5px;
+  background: #d8d7de;
   outline: none;
 }
 
 input[type="range"].maison-range::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 15px;
-  height: 15px;
-  border-radius: 9999px;
+  width: 13px;
+  height: 13px;
+  border-radius: 0;
   background: #0a0a0d;
-  border: 2px solid #ffffff;
-  box-shadow: 0 0 0 1px #0a0a0d;
   cursor: pointer;
-  transition: transform 150ms ease, box-shadow 150ms ease;
+  transition: transform 140ms ease, background-color 140ms ease;
 }
 
 input[type="range"].maison-range::-webkit-slider-thumb:hover {
-  transform: scale(1.12);
-  box-shadow: 0 0 0 3px rgba(232, 175, 196, 0.45);
+  transform: scale(1.2);
+  background: #c9819c;
 }
 
 input[type="range"].maison-range::-moz-range-thumb {
-  width: 15px;
-  height: 15px;
-  border-radius: 9999px;
+  width: 13px;
+  height: 13px;
+  border-radius: 0;
+  border: 0;
   background: #0a0a0d;
-  border: 2px solid #ffffff;
-  box-shadow: 0 0 0 1px #0a0a0d;
   cursor: pointer;
 }
 
 @keyframes stepFadeIn {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(6px);
   }
   to {
     opacity: 1;
@@ -95,7 +85,7 @@ input[type="range"].maison-range::-moz-range-thumb {
 }
 
 .animate-step {
-  animation: stepFadeIn 320ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: stepFadeIn 240ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @keyframes aiScanBar {
@@ -108,5 +98,5 @@ input[type="range"].maison-range::-moz-range-thumb {
 }
 
 .animate-ai-scan {
-  animation: aiScanBar 1.05s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation: aiScanBar 1s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }

@@ -124,7 +124,7 @@ export default function Home() {
     analyzeTimerRef.current = setTimeout(() => {
       setIsAnalyzing(false);
       navigateTo("results");
-    }, 680);
+    }, 550);
   }
 
   function handleSelectForCheckout(item: ScoredCapsule) {
@@ -142,7 +142,7 @@ export default function Home() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-white text-[#121216]">
+    <div className="flex min-h-screen flex-col bg-white text-[#111114]">
       <Header
         currentStep={currentStep}
         maxReachedStepIndex={maxReachedIndex}
@@ -156,19 +156,12 @@ export default function Home() {
       <main className="flex flex-1 flex-col">
         {isAnalyzing ? (
           <section className="animate-step mx-auto flex w-full max-w-md flex-1 flex-col items-center justify-center px-6 py-16 text-center">
-            <BrandLogo variant="dark" showWordmark={false} size="lg" />
-            <div className="mt-5 mb-5 h-[1.5px] w-44 overflow-hidden bg-[#ecebf0]">
+            <BrandLogo variant="dark" size="lg" />
+            <div className="mt-6 h-[1.5px] w-48 overflow-hidden bg-[#ecebf0]">
               <div className="animate-ai-scan h-full w-1/2 bg-[#e8afc4]" />
             </div>
-            <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-[#6c6c77]">
-              DRESSBOX Atelier AI
-            </p>
-            <h2 className="font-display mt-2 text-2xl font-normal text-[#0a0a0d]">
-              Komponuję Twój prywatny <span className="italic">lookbook</span>
-            </h2>
-            <p className="mt-1.5 text-xs text-[#6c6c77]">
-              Dobór edycji 30 kreacji · kalibracja sylwetki i rozmiaru · selekcja
-              dodatków
+            <p className="mt-4 text-[10px] uppercase tracking-[0.28em] text-[#70707a]">
+              Dobieram kreacje AI
             </p>
           </section>
         ) : currentStep === "occasion" ? (
@@ -213,19 +206,12 @@ export default function Home() {
         )}
       </main>
 
-      {/* Refined Minimal Maison Footer */}
-      <footer className="border-t border-[#efeff3] bg-white px-4 py-4 text-[11px] text-[#7a7a86] sm:px-6">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 text-center sm:flex-row sm:text-left">
-          <div className="flex items-center gap-3">
-            <BrandLogo variant="dark" size="sm" />
-            <span className="hidden text-[#dcdbe2] sm:inline">|</span>
-            <span className="hidden text-[10px] uppercase tracking-[0.18em] text-[#7a7a86] sm:inline">
-              Atelier kapsułowe AI dla kobiet
-            </span>
-          </div>
-          <span className="text-[11px] text-[#7a7a86]">
-            Tryb demonstracyjny · Bez danych osobowych i bez prawdziwych
-            płatności
+      {/* Bold, crisp brand footer */}
+      <footer className="bg-[#0a0a0d] px-4 py-5 text-[#9a9aa6] sm:px-8">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 sm:flex-row">
+          <BrandLogo variant="light" size="sm" />
+          <span className="text-[10px] uppercase tracking-[0.18em]">
+            Tryb demo · Bez danych osobowych i płatności
           </span>
         </div>
       </footer>
