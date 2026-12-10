@@ -10,7 +10,8 @@ Każdy obraz, font oraz grafika AR wykorzystane w prototypie **DRESSBOX** mają 
 | --- | --- | --- | --- |
 | 8 studyjnych fotografii kapsułowych (`rose-velvet-prom.jpg`, `noir-editorial-gown.jpg`, `power-graphite-suit.jpg`, `rose-quartz-blazer.jpg`, `silver-mist-midi.jpg`, `ivory-tailored-set.jpg`, `blush-tulle-dream.jpg`, `smart-noir-boucle.jpg`) | `public/images/capsules/` | Wygenerowane w narzędziu AI (`image-generator` / Antigravity) | Zasób własny projektu (brak praw osób trzecich) |
 | 3 przezroczyste dodatki AR PNG (`bag-blush.png`, `bag-noir.png`, `glasses-noir.png`) | `public/images/accessories/` | Wygenerowane przez AI + lokalne wycięcie kanału alfa (`sharp`) | Zasób własny projektu (brak praw osób trzecich) |
-| Typografia systemowa (`-apple-system`, `Inter`, `Segoe UI`, `Roboto`) | `app/globals.css` | Fonty systemowe OS | Standardowe fonty systemowe |
+| Autorski monogram i logotyp `DRESSBOX` + favicon | `components/BrandLogo.tsx`, `app/icon.svg` | Własny projekt wektorowy SVG stworzony dla projektu | Zasób własny projektu (CC0 / MIT) |
+| Fonty editorialowe `Cormorant Garamond` (display serif) oraz `Plus Jakarta Sans` (UI sans) | `app/layout.tsx`, `app/globals.css` (`next/font/google`) | Google Fonts (self-hosted w buildzie Next.js) | SIL Open Font License 1.1 (OFL-1.1) |
 
 ---
 

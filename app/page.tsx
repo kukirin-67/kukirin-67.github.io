@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { BrandLogo } from "@/components/BrandLogo";
 import { FittingStudioModal } from "@/components/FittingStudioModal";
 import { FlowStep, Header } from "@/components/Header";
 import { StepCheckout } from "@/components/StepCheckout";
@@ -141,7 +142,7 @@ export default function Home() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-white text-[#141418]">
+    <div className="flex min-h-screen flex-col bg-white text-[#121216]">
       <Header
         currentStep={currentStep}
         maxReachedStepIndex={maxReachedIndex}
@@ -155,17 +156,19 @@ export default function Home() {
       <main className="flex flex-1 flex-col">
         {isAnalyzing ? (
           <section className="animate-step mx-auto flex w-full max-w-md flex-1 flex-col items-center justify-center px-6 py-16 text-center">
-            <div className="mb-5 h-[2px] w-44 overflow-hidden rounded-full bg-[#ecebf0]">
-              <div className="animate-ai-scan h-full w-1/2 rounded-full bg-[#d88aa6]" />
+            <BrandLogo variant="dark" showWordmark={false} size="lg" />
+            <div className="mt-5 mb-5 h-[1.5px] w-44 overflow-hidden bg-[#ecebf0]">
+              <div className="animate-ai-scan h-full w-1/2 bg-[#e8afc4]" />
             </div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#686873]">
-              DRESSBOX AI
+            <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-[#6c6c77]">
+              DRESSBOX Atelier AI
             </p>
-            <h2 className="mt-2 text-lg font-medium text-[#0c0c0f]">
-              Dopasowuję 3 kreacje do Twojej sylwetki
+            <h2 className="font-display mt-2 text-2xl font-normal text-[#0a0a0d]">
+              Komponuję Twój prywatny <span className="italic">lookbook</span>
             </h2>
-            <p className="mt-1.5 text-xs text-[#686873]">
-              Analiza dress code’u okazji · kalibracja rozmiaru · dobór dodatków
+            <p className="mt-1.5 text-xs text-[#6c6c77]">
+              Dobór edycji 30 kreacji · kalibracja sylwetki i rozmiaru · selekcja
+              dodatków
             </p>
           </section>
         ) : currentStep === "occasion" ? (
@@ -210,23 +213,23 @@ export default function Home() {
         )}
       </main>
 
-      {/* Ultra-minimal single-line footer */}
-      <footer className="border-t border-[#efeff3] bg-white px-4 py-3 text-[11px] text-[#7a7a86] sm:px-6">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-1 text-center sm:flex-row sm:text-left">
-          <span>
-            <strong className="font-semibold tracking-[0.18em] text-[#0c0c0f]">
-              DRESSBOX
-            </strong>{" "}
-            · Inteligentna wypożyczalnia kapsuł dla kobiet
-          </span>
-          <span>
+      {/* Refined Minimal Maison Footer */}
+      <footer className="border-t border-[#efeff3] bg-white px-4 py-4 text-[11px] text-[#7a7a86] sm:px-6">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 text-center sm:flex-row sm:text-left">
+          <div className="flex items-center gap-3">
+            <BrandLogo variant="dark" size="sm" />
+            <span className="hidden text-[#dcdbe2] sm:inline">|</span>
+            <span className="hidden text-[10px] uppercase tracking-[0.18em] text-[#7a7a86] sm:inline">
+              Atelier kapsułowe AI dla kobiet
+            </span>
+          </div>
+          <span className="text-[11px] text-[#7a7a86]">
             Tryb demonstracyjny · Bez danych osobowych i bez prawdziwych
             płatności
           </span>
         </div>
       </footer>
 
-      {/* Modals */}
       <WhyThisModal
         item={whyItem}
         personalizationEnabled={personalizationEnabled}

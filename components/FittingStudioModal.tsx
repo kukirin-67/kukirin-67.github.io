@@ -21,9 +21,9 @@ type ZoomPreset = {
 };
 
 const ZOOM_PRESETS: ZoomPreset[] = [
-  { id: "full", label: "Cała sylwetka", scale: 1, origin: "50% 20%" },
+  { id: "full", label: "Sylwetka", scale: 1, origin: "50% 20%" },
   { id: "cut", label: "Krój i talia", scale: 1.65, origin: "50% 34%" },
-  { id: "fabric", label: "Detal tkaniny", scale: 2.25, origin: "50% 48%" },
+  { id: "fabric", label: "Tkanina", scale: 2.25, origin: "50% 48%" },
 ];
 
 export function FittingStudioModal({
@@ -38,7 +38,6 @@ export function FittingStudioModal({
   const [previewShapeOverride, setPreviewShapeOverride] =
     useState<BodyShapeId | null>(null);
 
-  // AR state
   const [selectedAccIndex, setSelectedAccIndex] = useState(0);
   const [cameraActive, setCameraActive] = useState(false);
   const [cameraError, setCameraError] = useState<string | null>(null);
@@ -95,7 +94,7 @@ export function FittingStudioModal({
       !navigator.mediaDevices.getUserMedia
     ) {
       setCameraError(
-        "Ta przeglądarka nie udostępnia kamery. Wgraj zdjęcie z urządzenia albo przetestuj dodatek na podglądzie studyjnym."
+        "Ta przeglądarka nie udostępnia kamery. Wgraj własne zdjęcie albo sprawdź dodatek na podglądzie studyjnym."
       );
       return;
     }
@@ -115,7 +114,7 @@ export function FittingStudioModal({
       });
     } catch {
       setCameraError(
-        "Brak dostępu do kamery. Możesz wgrać zdjęcie lokalnie z telefonu/komputera lub użyć podglądu studyjnego."
+        "Brak dostępu do kamery. Możesz wgrać zdjęcie lokalnie lub użyć podglądu studyjnego."
       );
     }
   }
@@ -158,23 +157,25 @@ export function FittingStudioModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 p-2 backdrop-blur-xs sm:items-center sm:p-4"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-black/65 p-2 backdrop-blur-xs sm:items-center sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="studio-title"
     >
-      <div className="animate-step max-h-[94vh] w-full max-w-4xl overflow-y-auto rounded-3xl bg-white p-4 shadow-2xl sm:p-6">
-        {/* Top bar */}
+      <div className="animate-step max-h-[94vh] w-full max-w-4xl overflow-y-auto rounded-2xl bg-white p-4 shadow-2xl sm:p-6">
         <div className="flex items-start justify-between gap-3 border-b border-[#ecebf0] pb-3.5">
           <div>
-            <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#75666e]">
-              Studio przymiarki & AR · DRESSBOX
+            <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#7a6871]">
+              DRESSBOX Studio & Przymiarka AR
             </p>
             <h3
               id="studio-title"
-              className="mt-0.5 text-lg font-medium text-[#0c0c0f]"
+              className="font-display mt-0.5 text-2xl font-medium text-[#0a0a0d]"
             >
-              {capsule.name} · Rozmiar {sizeRecommendation.recommendedSize}
+              {capsule.name}{" "}
+              <span className="font-sans text-xs font-medium uppercase tracking-[0.14em] text-[#6c6c77]">
+                · Rozm. {sizeRecommendation.recommendedSize}
+              </span>
             </h3>
           </div>
           <button
@@ -183,46 +184,45 @@ export function FittingStudioModal({
               stopCamera();
               onClose();
             }}
-            className="rounded-full bg-[#f4f4f6] px-3.5 py-1.5 text-xs font-medium text-[#0c0c0f] hover:bg-[#e6e6ec]"
+            className="rounded-md border border-[#e5e4ea] px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-[#0a0a0d] hover:border-[#0a0a0d]"
           >
             Zamknij
           </button>
         </div>
 
-        {/* Clean Mode Switch */}
-        <div className="mt-4 flex rounded-full border border-[#e6e5ea] bg-[#f6f6f8] p-1">
+        {/* Architectural Tab Switch */}
+        <div className="mt-4 grid grid-cols-2 rounded-lg border border-[#e6e5ea] bg-[#f7f7f9] p-1">
           <button
             type="button"
             onClick={() => {
               stopCamera();
               setMode("studio");
             }}
-            className={`flex-1 rounded-full py-2 text-xs font-medium transition sm:text-sm ${
+            className={`rounded-md py-2 text-[11px] font-semibold uppercase tracking-[0.14em] transition ${
               mode === "studio"
-                ? "bg-[#0c0c0f] text-white"
-                : "text-[#585864] hover:text-[#0c0c0f]"
+                ? "bg-[#0a0a0d] text-white"
+                : "text-[#585864] hover:text-[#0a0a0d]"
             }`}
           >
-            Studio stylizacji (detal i krój)
+            Studio stylizacji
           </button>
           <button
             type="button"
             onClick={() => setMode("ar")}
-            className={`flex-1 rounded-full py-2 text-xs font-medium transition sm:text-sm ${
+            className={`rounded-md py-2 text-[11px] font-semibold uppercase tracking-[0.14em] transition ${
               mode === "ar"
-                ? "bg-[#0c0c0f] text-white"
-                : "text-[#585864] hover:text-[#0c0c0f]"
+                ? "bg-[#0a0a0d] text-white"
+                : "text-[#585864] hover:text-[#0a0a0d]"
             }`}
           >
-            AR „Zobacz u siebie” (Kamera / Zdjęcie)
+            AR · Zobacz u siebie
           </button>
         </div>
 
         {mode === "studio" ? (
-          <div className="mt-4 grid grid-cols-1 gap-5 md:grid-cols-12">
-            {/* Realistic High-Res Lookbook Stage with Zoom Presets */}
+          <div className="mt-5 grid grid-cols-1 gap-6 md:grid-cols-12">
             <div className="md:col-span-6">
-              <div className="relative aspect-[3/4] w-full overflow-hidden rounded-2xl bg-[#efeff1]">
+              <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl bg-[#efeff2]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={assetPath(capsule.image)}
@@ -234,17 +234,16 @@ export function FittingStudioModal({
                   className="h-full w-full object-cover object-top transition-transform duration-500 ease-out"
                 />
 
-                {/* Minimal Zoom Selector Overlay */}
                 <div className="absolute right-3 bottom-3 left-3 flex justify-center gap-1.5">
                   {ZOOM_PRESETS.map((preset) => (
                     <button
                       key={preset.id}
                       type="button"
                       onClick={() => setZoomId(preset.id)}
-                      className={`rounded-full px-3 py-1 text-[11px] font-medium backdrop-blur-xs transition ${
+                      className={`rounded-sm px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] backdrop-blur-xs transition ${
                         zoomId === preset.id
-                          ? "bg-[#0c0c0f] text-white"
-                          : "bg-white/88 text-[#24242b] hover:bg-white"
+                          ? "bg-[#0a0a0d] text-white"
+                          : "bg-white/90 text-[#24242b] hover:bg-white"
                       }`}
                     >
                       {preset.label}
@@ -254,12 +253,10 @@ export function FittingStudioModal({
               </div>
             </div>
 
-            {/* Right: Tailoring analysis + Real Accessory Cutout Preview */}
             <div className="flex flex-col justify-between gap-4 md:col-span-6">
               <div className="space-y-4">
-                {/* Real cutout accessory preview */}
-                <div className="flex items-center gap-4 rounded-2xl border border-[#ecebf0] bg-[#f8f8fa] p-3.5">
-                  <div className="flex h-20 w-24 shrink-0 items-center justify-center rounded-xl bg-white p-2 border border-[#efeff3]">
+                <div className="flex items-center gap-4 rounded-xl border border-[#ecebf0] bg-[#f8f8fa] p-3.5">
+                  <div className="flex h-20 w-24 shrink-0 items-center justify-center rounded-lg border border-[#efeff3] bg-white p-2">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={assetPath(capsule.arAccessories[0].image)}
@@ -268,26 +265,25 @@ export function FittingStudioModal({
                     />
                   </div>
                   <div className="min-w-0">
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#75666e]">
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#7a6871]">
                       Dodatek w pudełku
                     </p>
-                    <p className="mt-0.5 text-xs font-semibold text-[#0c0c0f]">
+                    <p className="mt-0.5 text-xs font-semibold text-[#0a0a0d]">
                       {capsule.items.bag}
                     </p>
                     <button
                       type="button"
                       onClick={() => setMode("ar")}
-                      className="mt-1.5 text-[11px] font-medium text-[#0c0c0f] underline decoration-[#e49cb6] underline-offset-4 hover:text-[#3b3b44]"
+                      className="mt-1.5 text-[11px] font-medium text-[#0a0a0d] underline decoration-[#e8afc4] underline-offset-4"
                     >
-                      Przymierz ten dodatek w AR →
+                      Przymierz w trybie AR →
                     </button>
                   </div>
                 </div>
 
-                {/* Body shape fit analysis */}
                 <div>
-                  <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#686873]">
-                    Jak ten krój pracuje z sylwetką (wzrost {heightCm} cm)
+                  <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#6c6c77]">
+                    Notatka krawiecka (wzrost {heightCm} cm)
                   </p>
                   <div className="flex flex-wrap gap-1.5">
                     {BODY_SHAPES.map((s) => (
@@ -295,9 +291,9 @@ export function FittingStudioModal({
                         key={s.id}
                         type="button"
                         onClick={() => setPreviewShapeOverride(s.id)}
-                        className={`rounded-full px-3 py-1 text-xs font-medium transition ${
+                        className={`rounded-md px-3 py-1 text-[11px] font-medium transition ${
                           activeShape === s.id
-                            ? "border border-[#0c0c0f] bg-[#faf2f6] text-[#0c0c0f]"
+                            ? "border border-[#0a0a0d] bg-[#faf0f4] text-[#0a0a0d]"
                             : "bg-[#f3f3f6] text-[#52525c] hover:bg-[#e8e8ee]"
                         }`}
                       >
@@ -305,20 +301,19 @@ export function FittingStudioModal({
                       </button>
                     ))}
                   </div>
-                  <p className="mt-2.5 rounded-xl bg-[#f7f7f9] p-3 text-xs leading-relaxed text-[#383842] border-l-2 border-[#e49cb6]">
+                  <p className="mt-2.5 rounded-lg border-l-2 border-[#e8afc4] bg-[#f8f7f9] p-3 text-xs leading-relaxed text-[#383842]">
                     {capsule.bodyShapeFitNote[activeShape]}
                   </p>
                 </div>
 
-                {/* Composition & fabric */}
                 <div className="space-y-1.5 border-t border-[#efeff3] pt-3 text-xs text-[#4b4b55]">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#686873]">
-                    Zawartość kapsuły i tkanina
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#6c6c77]">
+                    Zawartość kapsuły DRESSBOX
                   </p>
                   <p>• {capsule.items.main}</p>
                   <p>• {capsule.items.bag}</p>
                   <p>• {capsule.items.jewelry}</p>
-                  <p className="pt-1 text-[11px] text-[#686873]">
+                  <p className="pt-1 text-[11px] text-[#6c6c77]">
                     {capsule.fabricNote}
                   </p>
                 </div>
@@ -330,15 +325,14 @@ export function FittingStudioModal({
                   stopCamera();
                   onProceedToCheckout(item);
                 }}
-                className="w-full rounded-full bg-[#0c0c0f] px-5 py-3 text-xs font-medium text-white transition hover:bg-[#23232a]"
+                className="w-full rounded-lg bg-[#0a0a0d] px-5 py-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-white transition hover:bg-[#23232a]"
               >
                 Wybierz tę kreację ({capsule.price4Days} zł / 4 dni) →
               </button>
             </div>
           </div>
         ) : (
-          /* Realistic AR Mode with True Transparent PNG Accessories */
-          <div className="mt-4 grid grid-cols-1 gap-5 md:grid-cols-12">
+          <div className="mt-5 grid grid-cols-1 gap-6 md:grid-cols-12">
             <div className="md:col-span-6">
               <div
                 ref={stageRef}
@@ -349,7 +343,7 @@ export function FittingStudioModal({
                 onPointerLeave={() => {
                   draggingRef.current = false;
                 }}
-                className="relative aspect-[3/4] w-full overflow-hidden rounded-2xl bg-[#efeff1] select-none touch-none"
+                className="relative aspect-[3/4] w-full overflow-hidden rounded-xl bg-[#efeff2] select-none touch-none"
               >
                 {cameraActive ? (
                   <video
@@ -366,7 +360,6 @@ export function FittingStudioModal({
                     className="h-full w-full object-cover"
                   />
                 ) : (
-                  /* Realistic Lookbook Base Photo instead of gray dummy silhouette */
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
                     src={assetPath(capsule.image)}
@@ -375,7 +368,6 @@ export function FittingStudioModal({
                   />
                 )}
 
-                {/* True Alpha-Transparent Photorealistic PNG Overlay */}
                 {activeAccessory && (
                   <div
                     onPointerDown={() => {
@@ -404,32 +396,31 @@ export function FittingStudioModal({
                 )}
 
                 <div className="pointer-events-none absolute right-3 bottom-3 left-3 flex justify-center">
-                  <span className="rounded-full bg-[#0c0c0f]/75 px-3 py-1 text-[11px] text-white backdrop-blur-xs">
-                    Przeciągnij dodatek palcem lub myszką
+                  <span className="rounded-sm bg-[#0a0a0d]/80 px-3 py-1 text-[10px] uppercase tracking-[0.14em] text-white backdrop-blur-xs">
+                    Przeciągnij dodatek na podglądzie
                   </span>
                 </div>
               </div>
 
               {cameraError && (
-                <p className="mt-2 rounded-xl bg-[#faf3f6] px-3 py-2 text-xs text-[#4b3842]">
+                <p className="mt-2 rounded-lg bg-[#faf3f6] px-3 py-2 text-xs text-[#4b3842]">
                   {cameraError}
                 </p>
               )}
             </div>
 
-            {/* AR Controls */}
             <div className="flex flex-col justify-between gap-4 md:col-span-6">
               <div className="space-y-4">
                 <div>
-                  <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#686873]">
-                    1. Źródło obrazu (100% lokalnie w przeglądarce)
+                  <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#6c6c77]">
+                    01 · Źródło obrazu (100% lokalnie)
                   </p>
                   <div className="flex flex-wrap gap-2">
                     {!cameraActive ? (
                       <button
                         type="button"
                         onClick={handleStartCamera}
-                        className="rounded-full bg-[#0c0c0f] px-4 py-2 text-xs font-medium text-white hover:bg-[#23232a]"
+                        className="rounded-md bg-[#0a0a0d] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-white hover:bg-[#23232a]"
                       >
                         Uruchom kamerę
                       </button>
@@ -437,14 +428,14 @@ export function FittingStudioModal({
                       <button
                         type="button"
                         onClick={stopCamera}
-                        className="rounded-full bg-[#383842] px-4 py-2 text-xs font-medium text-white"
+                        className="rounded-md bg-[#383842] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-white"
                       >
                         Wyłącz kamerę
                       </button>
                     )}
 
-                    <label className="cursor-pointer rounded-full border border-[#dcdbe2] bg-white px-4 py-2 text-xs font-medium text-[#0c0c0f] transition hover:border-[#0c0c0f]">
-                      Wgraj własne zdjęcie
+                    <label className="cursor-pointer rounded-md border border-[#dcdbe2] bg-white px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0a0a0d] transition hover:border-[#0a0a0d]">
+                      Wgraj zdjęcie
                       <input
                         type="file"
                         accept="image/*"
@@ -460,17 +451,17 @@ export function FittingStudioModal({
                           URL.revokeObjectURL(uploadedPhotoUrl);
                           setUploadedPhotoUrl(null);
                         }}
-                        className="rounded-full border border-[#e5e4ea] px-3.5 py-2 text-xs text-[#585864]"
+                        className="rounded-md border border-[#e5e4ea] px-3 py-2 text-[11px] text-[#585864]"
                       >
-                        Wróć do zdjęcia lookbook
+                        Lookbook
                       </button>
                     )}
                   </div>
                 </div>
 
                 <div>
-                  <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#686873]">
-                    2. Wybierz realny dodatek (przezroczyste PNG)
+                  <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#6c6c77]">
+                    02 · Wybierz dodatek (PNG bez tła)
                   </p>
                   <div className="grid grid-cols-2 gap-2">
                     {capsule.arAccessories.map((acc, idx) => (
@@ -478,13 +469,13 @@ export function FittingStudioModal({
                         key={acc.id}
                         type="button"
                         onClick={() => handleSelectAccessory(idx)}
-                        className={`flex items-center gap-2.5 rounded-xl border p-2 text-left transition ${
+                        className={`flex items-center gap-2.5 rounded-lg border p-2 text-left transition ${
                           selectedAccIndex === idx
-                            ? "border-[#0c0c0f] bg-[#faf4f7]"
-                            : "border-[#e6e5ea] bg-white hover:border-[#0c0c0f]"
+                            ? "border-[#0a0a0d] bg-[#faf2f5]"
+                            : "border-[#e6e5ea] bg-white hover:border-[#0a0a0d]"
                         }`}
                       >
-                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#f6f6f8] p-1">
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-[#f6f6f8] p-1">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img
                             src={assetPath(acc.image)}
@@ -492,24 +483,24 @@ export function FittingStudioModal({
                             className="max-h-full max-w-full object-contain"
                           />
                         </div>
-                        <span className="text-[11px] font-medium leading-tight text-[#0c0c0f]">
+                        <span className="text-[11px] font-medium leading-tight text-[#0a0a0d]">
                           {acc.label}
                         </span>
                       </button>
                     ))}
                   </div>
                   {activeAccessory && (
-                    <p className="mt-1.5 text-[11px] text-[#686873]">
+                    <p className="mt-1.5 text-[11px] text-[#6c6c77]">
                       {activeAccessory.hint}
                     </p>
                   )}
                 </div>
 
-                <div className="space-y-3 rounded-2xl border border-[#ecebf0] bg-[#f8f8fa] p-3.5">
+                <div className="space-y-3 rounded-xl border border-[#ecebf0] bg-[#f8f8fa] p-3.5">
                   <div>
-                    <div className="mb-1 flex justify-between text-xs text-[#4b4b55]">
+                    <div className="mb-1.5 flex justify-between text-xs text-[#4b4b55]">
                       <span>Skala dodatku</span>
-                      <strong className="text-[#0c0c0f]">
+                      <strong className="tabular-nums text-[#0a0a0d]">
                         {Math.round(currentScale * 100)}%
                       </strong>
                     </div>
@@ -520,15 +511,15 @@ export function FittingStudioModal({
                       step={0.05}
                       value={currentScale}
                       onChange={(e) => setOverlayScale(Number(e.target.value))}
-                      className="w-full accent-[#0c0c0f]"
+                      className="maison-range w-full"
                       aria-label="Skala dodatku AR"
                     />
                   </div>
 
                   <div>
-                    <div className="mb-1 flex justify-between text-xs text-[#4b4b55]">
+                    <div className="mb-1.5 flex justify-between text-xs text-[#4b4b55]">
                       <span>Kąt dopasowania</span>
-                      <strong className="text-[#0c0c0f]">
+                      <strong className="tabular-nums text-[#0a0a0d]">
                         {overlayRotate}°
                       </strong>
                     </div>
@@ -539,15 +530,15 @@ export function FittingStudioModal({
                       step={1}
                       value={overlayRotate}
                       onChange={(e) => setOverlayRotate(Number(e.target.value))}
-                      className="w-full accent-[#0c0c0f]"
+                      className="maison-range w-full"
                       aria-label="Kąt obrotu dodatku AR"
                     />
                   </div>
                 </div>
 
-                <p className="text-[11px] leading-relaxed text-[#686873]">
+                <p className="text-[11px] leading-relaxed text-[#6c6c77]">
                   Obraz z kamery oraz wgrane zdjęcie są przetwarzane wyłącznie
-                  lokalnie w Twojej przeglądarce — nic nie opuszcza urządzenia.
+                  lokalnie w przeglądarce — nic nie opuszcza Twojego urządzenia.
                 </p>
               </div>
 
@@ -557,9 +548,9 @@ export function FittingStudioModal({
                   stopCamera();
                   onProceedToCheckout(item);
                 }}
-                className="w-full rounded-full bg-[#0c0c0f] px-5 py-3 text-xs font-medium text-white hover:bg-[#23232a]"
+                className="w-full rounded-lg bg-[#0a0a0d] px-5 py-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-white hover:bg-[#23232a]"
               >
-                Przejdź do rezerwacji (demo) →
+                Wybierz do pudełka DRESSBOX →
               </button>
             </div>
           </div>

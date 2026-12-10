@@ -1,5 +1,7 @@
 "use client";
 
+import { BrandLogo } from "@/components/BrandLogo";
+
 export type FlowStep = "occasion" | "silhouette" | "results" | "checkout";
 
 interface HeaderProps {
@@ -13,8 +15,8 @@ interface HeaderProps {
 const STEPS: { id: FlowStep; num: string; label: string }[] = [
   { id: "occasion", num: "01", label: "Okazja" },
   { id: "silhouette", num: "02", label: "Sylwetka" },
-  { id: "results", num: "03", label: "Kreacje" },
-  { id: "checkout", num: "04", label: "Rezerwacja" },
+  { id: "results", num: "03", label: "Lookbook" },
+  { id: "checkout", num: "04", label: "Pudełko" },
 ];
 
 export function Header({
@@ -27,24 +29,22 @@ export function Header({
   const activeIndex = STEPS.findIndex((s) => s.id === currentStep);
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-[#0c0c0f] text-white">
+    <header className="sticky top-0 z-40 w-full bg-[#0a0a0d] text-white border-b border-white/[0.08]">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
-        {/* Left: Crisp uppercase white DRESSBOX on black */}
+        {/* Left: Bespoke Monogram + Crisp Uppercase White DRESSBOX */}
         <button
           type="button"
           onClick={() => onSelectStep("occasion")}
-          className="text-left focus:outline-none focus-visible:ring-1 focus-visible:ring-[#eab4c7]"
+          className="text-left focus:outline-none focus-visible:ring-1 focus-visible:ring-[#e8afc4]"
           aria-label="DRESSBOX — wróć do początku"
         >
-          <span className="block text-base font-semibold uppercase tracking-[0.28em] text-white sm:text-lg">
-            DRESSBOX
-          </span>
+          <BrandLogo variant="light" showWordmark />
         </button>
 
-        {/* Center: Modernist desktop stepper */}
+        {/* Center: Architectural Atelier Progress */}
         <nav
           aria-label="Kroki dopasowania stylizacji"
-          className="hidden items-center gap-6 md:flex"
+          className="hidden items-center gap-7 md:flex"
         >
           {STEPS.map((step, index) => {
             const isActive = step.id === currentStep;
@@ -55,48 +55,52 @@ export function Header({
                 type="button"
                 disabled={!isReachable}
                 onClick={() => isReachable && onSelectStep(step.id)}
-                className={`group relative flex items-center gap-1.5 py-1 text-xs tracking-wide transition ${
+                className={`relative flex items-center gap-2 py-1 text-[11px] uppercase tracking-[0.18em] transition ${
                   isActive
-                    ? "font-medium text-white"
+                    ? "font-semibold text-white"
                     : isReachable
-                      ? "text-[#9c9ca7] hover:text-white"
-                      : "cursor-not-allowed text-[#4b4b54]"
+                      ? "text-[#9a9aa6] hover:text-white"
+                      : "cursor-not-allowed text-[#44444d]"
                 }`}
               >
                 <span
                   className={`font-mono text-[10px] ${
-                    isActive ? "text-[#eab4c7]" : "text-current opacity-70"
+                    isActive ? "text-[#e8afc4]" : "text-current opacity-70"
                   }`}
                 >
                   {step.num}
                 </span>
                 <span>{step.label}</span>
                 {isActive && (
-                  <span className="absolute right-0 -bottom-1 left-0 h-[1.5px] bg-[#eab4c7]" />
+                  <span className="absolute right-0 -bottom-1 left-0 h-[1.5px] bg-[#e8afc4]" />
                 )}
               </button>
             );
           })}
         </nav>
 
-        {/* Right: Minimal AI Personalization switch */}
+        {/* Right: Minimal AI Personalization Switch */}
         <button
           type="button"
           role="switch"
           aria-checked={personalizationEnabled}
           onClick={onTogglePersonalization}
-          className="flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3 py-1.5 text-[11px] font-medium text-[#e6e6ec] transition hover:border-white/30 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#eab4c7]"
+          className="flex items-center gap-2 rounded-sm border border-white/15 bg-white/[0.04] px-3 py-1.5 text-[10px] font-medium uppercase tracking-[0.16em] text-[#e6e6ec] transition hover:border-white/35 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#e8afc4]"
         >
           <span
             className={`h-1.5 w-1.5 rounded-full transition ${
-              personalizationEnabled ? "bg-[#eab4c7]" : "bg-[#686873]"
+              personalizationEnabled ? "bg-[#e8afc4]" : "bg-[#60606b]"
             }`}
           />
-          <span className="hidden sm:inline">Personalizacja AI:</span>
-          <span className="sm:hidden">AI:</span>
+          <span className="hidden sm:inline text-[#b8b8c4]">
+            Personalizacja AI
+          </span>
+          <span className="sm:hidden text-[#b8b8c4]">AI</span>
           <span
             className={
-              personalizationEnabled ? "text-[#f7d4e1] font-semibold" : "text-[#8e8e9a]"
+              personalizationEnabled
+                ? "text-[#f5d3e0] font-semibold"
+                : "text-[#7d7d89]"
             }
           >
             {personalizationEnabled ? "WŁ." : "WYŁ."}
@@ -105,8 +109,8 @@ export function Header({
       </div>
 
       {/* Compact mobile progress strip */}
-      <div className="border-t border-white/10 bg-[#131317] px-4 py-2 md:hidden">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 text-[11px]">
+      <div className="border-t border-white/[0.07] bg-[#111115] px-4 py-2 md:hidden">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 text-[10px] uppercase tracking-[0.14em]">
           {STEPS.map((step, index) => {
             const isActive = step.id === currentStep;
             const isReachable = index <= maxReachedStepIndex;
@@ -120,11 +124,11 @@ export function Header({
                   isActive
                     ? "font-semibold text-white"
                     : index < activeIndex
-                      ? "text-[#b6b6c2]"
-                      : "text-[#585863]"
+                      ? "text-[#b0b0bc]"
+                      : "text-[#50505a]"
                 }`}
               >
-                <span className={isActive ? "text-[#eab4c7]" : ""}>
+                <span className={isActive ? "text-[#e8afc4]" : ""}>
                   {step.num}
                 </span>
                 <span>{step.label}</span>

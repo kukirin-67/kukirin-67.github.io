@@ -1,5 +1,6 @@
 "use client";
 
+import { BrandLogo } from "@/components/BrandLogo";
 import {
   BODY_SHAPES,
   BRAND_OPTIONS,
@@ -41,33 +42,33 @@ export function StepSilhouette({
   const targetProfileLabel = MODEL_PROFILE_LABELS[targetProfile];
 
   return (
-    <section className="animate-step mx-auto flex w-full max-w-5xl flex-1 flex-col justify-center px-4 py-6 sm:px-6 sm:py-8">
-      {/* Top context bar */}
-      <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+    <section className="animate-step mx-auto flex w-full max-w-5xl flex-1 flex-col justify-center px-4 py-6 sm:px-6 sm:py-9">
+      {/* Top Editorial Bar */}
+      <div className="mb-6 flex flex-col gap-2 border-b border-[#efeff3] pb-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <div className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.18em] text-[#686873]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#e49cb6]" />
-            <span>Krok 02 · {occasionTitle}</span>
+          <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#6c6c77]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#e8afc4]" />
+            <span>Karta Miary AI · {occasionTitle}</span>
           </div>
-          <h1 className="mt-1.5 text-2xl font-medium tracking-[-0.02em] text-[#0c0c0f] sm:text-3xl">
-            Dopasuj fason do sylwetki i rozmiaru
+          <h1 className="font-display mt-1.5 text-3xl font-normal leading-tight text-[#0a0a0d] sm:text-4xl">
+            Dopasuj krój do swoich{" "}
+            <span className="italic text-[#2c2529]">proporcji</span>
           </h1>
         </div>
         <button
           type="button"
           onClick={onBack}
-          className="w-fit text-xs font-medium text-[#686873] transition hover:text-[#0c0c0f]"
+          className="w-fit text-[11px] font-medium uppercase tracking-[0.16em] text-[#6c6c77] transition hover:text-[#0a0a0d]"
         >
           ← Zmień okazję
         </button>
       </div>
 
-      {/* Main minimalist grid */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        {/* Left: Body shape typographic selector */}
+        {/* Left: Atelier Silhouette & Style Direction */}
         <div className="lg:col-span-7">
-          <p className="mb-2.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#686873]">
-            Typ sylwetki
+          <p className="mb-2.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#6c6c77]">
+            01 · Typ sylwetki
           </p>
           <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
             {BODY_SHAPES.map((shape) => {
@@ -77,25 +78,33 @@ export function StepSilhouette({
                   key={shape.id}
                   type="button"
                   onClick={() =>
-                    onUpdatePreferences({ bodyShape: shape.id as BodyShapeId })
+                    onUpdatePreferences({
+                      bodyShape: shape.id as BodyShapeId,
+                      heightCm:
+                        shape.id === "petite"
+                          ? Math.min(preferences.heightCm, 160)
+                          : preferences.heightCm < 163
+                            ? 168
+                            : preferences.heightCm,
+                    })
                   }
-                  className={`flex flex-col justify-between rounded-2xl border p-3.5 text-left transition ${
+                  className={`relative flex flex-col justify-between rounded-xl border p-3.5 text-left transition ${
                     active
-                      ? "border-[#0c0c0f] bg-[#faf4f7]"
-                      : "border-[#e6e5ea] bg-white hover:border-[#c9c8d0]"
+                      ? "border-[#0a0a0d] border-l-[3px] border-l-[#e8afc4] bg-[#faf5f7]"
+                      : "border-[#e7e6ec] bg-white hover:border-[#0a0a0d]/40"
                   }`}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-sm font-semibold text-[#0c0c0f]">
+                    <span className="font-display text-lg font-medium text-[#0a0a0d]">
                       {shape.label}
                     </span>
                     <span
-                      className={`h-2 w-2 rounded-full ${
-                        active ? "bg-[#d88aa6]" : "bg-[#e2e2e7]"
+                      className={`h-1.5 w-1.5 rounded-full ${
+                        active ? "bg-[#0a0a0d]" : "bg-[#dcdbe2]"
                       }`}
                     />
                   </div>
-                  <p className="mt-1 text-xs leading-relaxed text-[#62626c]">
+                  <p className="mt-1 text-[11px] leading-relaxed text-[#62626d]">
                     {shape.shortDesc}
                   </p>
                 </button>
@@ -103,11 +112,11 @@ export function StepSilhouette({
             })}
           </div>
 
-          {/* Style mood + budget row */}
-          <div className="mt-5 grid grid-cols-1 gap-4 rounded-2xl border border-[#ecebf0] bg-[#f8f8fa] p-4 sm:grid-cols-12">
+          {/* Mood & Budget Atelier Strip */}
+          <div className="mt-5 grid grid-cols-1 gap-5 rounded-xl border border-[#ecebf0] bg-[#f8f8fa] p-4 sm:grid-cols-12">
             <div className="sm:col-span-7">
-              <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#686873]">
-                Kierunek stylizacji
+              <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#6c6c77]">
+                02 · Kierunek stylizacji
               </p>
               <div className="flex flex-wrap gap-1.5">
                 {MOOD_OPTIONS.map((mood) => {
@@ -117,10 +126,10 @@ export function StepSilhouette({
                       key={mood.id}
                       type="button"
                       onClick={() => onUpdatePreferences({ mood: mood.id })}
-                      className={`rounded-full px-3 py-1.5 text-xs font-medium transition ${
+                      className={`rounded-md px-3 py-1.5 text-[11px] font-medium transition ${
                         active
-                          ? "bg-[#0c0c0f] text-white"
-                          : "border border-[#e2e1e8] bg-white text-[#464650] hover:border-[#0c0c0f]"
+                          ? "bg-[#0a0a0d] text-white"
+                          : "border border-[#e2e1e8] bg-white text-[#484852] hover:border-[#0a0a0d]"
                       }`}
                     >
                       {mood.label}
@@ -130,12 +139,12 @@ export function StepSilhouette({
               </div>
             </div>
 
-            <div className="sm:col-span-5 flex flex-col justify-center">
-              <div className="mb-1.5 flex items-center justify-between text-xs">
-                <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#686873]">
+            <div className="flex flex-col justify-center sm:col-span-5">
+              <div className="mb-2 flex items-center justify-between">
+                <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#6c6c77]">
                   Budżet (4 dni)
                 </span>
-                <span className="font-semibold text-[#0c0c0f]">
+                <span className="tabular-nums text-xs font-semibold text-[#0a0a0d]">
                   do {preferences.maxBudget} zł
                 </span>
               </div>
@@ -148,22 +157,29 @@ export function StepSilhouette({
                 onChange={(e) =>
                   onUpdatePreferences({ maxBudget: Number(e.target.value) })
                 }
-                className="w-full accent-[#0c0c0f]"
+                className="maison-range w-full"
                 aria-label="Maksymalny budżet za 4 dni"
               />
             </div>
           </div>
         </div>
 
-        {/* Right: Height + Brand Size + Live AI Sizing */}
+        {/* Right: Couture Sizing Card */}
         <div className="flex flex-col justify-between gap-4 lg:col-span-5">
-          <div className="space-y-4 rounded-2xl border border-[#e6e5ea] bg-white p-5">
+          <div className="rounded-xl border border-[#e5e4ea] bg-white p-5">
+            <div className="mb-4 flex items-center justify-between border-b border-[#f0eff4] pb-3">
+              <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#6c6c77]">
+                03 · Kalibracja rozmiaru
+              </span>
+              <BrandLogo variant="dark" showWordmark={false} size="sm" />
+            </div>
+
             <div>
-              <div className="mb-2 flex items-center justify-between">
-                <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#686873]">
+              <div className="mb-2.5 flex items-center justify-between">
+                <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#6c6c77]">
                   Wzrost
                 </span>
-                <span className="text-sm font-semibold text-[#0c0c0f]">
+                <span className="tabular-nums text-sm font-semibold text-[#0a0a0d]">
                   {preferences.heightCm} cm
                 </span>
               </div>
@@ -175,19 +191,19 @@ export function StepSilhouette({
                 onChange={(e) =>
                   onUpdatePreferences({ heightCm: Number(e.target.value) })
                 }
-                className="w-full accent-[#0c0c0f]"
+                className="maison-range w-full"
                 aria-label="Wzrost w centymetrach"
               />
-              <div className="mt-1 flex justify-between text-[10px] text-[#868692]">
+              <div className="mt-1.5 flex justify-between font-mono text-[10px] text-[#888894]">
                 <span>150 cm</span>
                 <span>168 cm</span>
                 <span>185 cm</span>
               </div>
             </div>
 
-            <div className="border-t border-[#efeff3] pt-4">
-              <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#686873]">
-                Marka referencyjna i rozmiar
+            <div className="mt-5 border-t border-[#f0eff4] pt-4">
+              <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#6c6c77]">
+                Marka referencyjna i Twój rozmiar
               </p>
               <div className="flex flex-wrap gap-1.5">
                 {BRAND_OPTIONS.map((brand) => (
@@ -197,10 +213,10 @@ export function StepSilhouette({
                     onClick={() =>
                       onUpdatePreferences({ brand: brand as BrandName })
                     }
-                    className={`rounded-full px-3 py-1 text-xs font-medium transition ${
+                    className={`rounded-md px-2.5 py-1 text-[11px] font-medium transition ${
                       preferences.brand === brand
-                        ? "bg-[#0c0c0f] text-white"
-                        : "bg-[#f3f3f6] text-[#4c4c56] hover:bg-[#e9e8ee]"
+                        ? "bg-[#0a0a0d] text-white"
+                        : "bg-[#f4f4f7] text-[#4c4c56] hover:bg-[#e8e7ee]"
                     }`}
                   >
                     {brand}
@@ -216,10 +232,10 @@ export function StepSilhouette({
                     onClick={() =>
                       onUpdatePreferences({ brandSize: size as SizeCode })
                     }
-                    className={`rounded-xl py-2 text-xs font-semibold transition ${
+                    className={`rounded-md py-2 text-xs font-semibold transition ${
                       preferences.brandSize === size
-                        ? "border border-[#0c0c0f] bg-[#f9ebf1] text-[#0c0c0f]"
-                        : "border border-[#e5e4ea] bg-white text-[#52525c] hover:border-[#0c0c0f]"
+                        ? "border border-[#0a0a0d] bg-[#faf0f4] text-[#0a0a0d]"
+                        : "border border-[#e5e4ea] bg-white text-[#52525c] hover:border-[#0a0a0d]"
                     }`}
                   >
                     {size}
@@ -228,24 +244,24 @@ export function StepSilhouette({
               </div>
             </div>
 
-            {/* Live AI Size Output */}
-            <div className="rounded-xl bg-[#f7f7f9] p-3.5 border-l-2 border-[#e49cb6]">
-              <div className="flex items-center justify-between text-[11px]">
-                <span className="font-semibold uppercase tracking-[0.14em] text-[#686873]">
-                  Rekomendacja AI
+            {/* Live AI Sizing Recommendation */}
+            <div className="mt-5 rounded-lg border-l-2 border-[#e8afc4] bg-[#f8f7f9] p-3.5">
+              <div className="flex items-center justify-between text-[10px] uppercase tracking-[0.16em]">
+                <span className="font-semibold text-[#6c6c77]">
+                  Dobór Atelier AI
                 </span>
-                <span className="font-semibold text-[#0c0c0f]">
+                <span className="tabular-nums font-semibold text-[#0a0a0d]">
                   {sizeRecommendation.confidencePercent}% pewności
                 </span>
               </div>
-              <p className="mt-1 text-sm font-semibold text-[#0c0c0f]">
+              <p className="mt-1 text-sm font-semibold text-[#0a0a0d]">
                 Rozmiar {sizeRecommendation.recommendedSize} ·{" "}
                 {sizeRecommendation.lengthLabel}
               </p>
               <p className="mt-1 text-[11px] font-medium text-[#5c4852]">
-                Widok kolekcji: {targetProfileLabel}
+                Widok lookbooka: {targetProfileLabel}
               </p>
-              <p className="mt-1 text-[11px] leading-relaxed text-[#62626c]">
+              <p className="mt-1 text-[11px] leading-relaxed text-[#62626d]">
                 {sizeRecommendation.detailNote}
               </p>
             </div>
@@ -254,9 +270,9 @@ export function StepSilhouette({
           <button
             type="button"
             onClick={onSubmitToResults}
-            className="w-full rounded-full bg-[#0c0c0f] px-6 py-3.5 text-sm font-medium text-white transition hover:bg-[#23232a]"
+            className="w-full rounded-lg bg-[#0a0a0d] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-white transition hover:bg-[#23232a]"
           >
-            Pokaż dobrane kreacje (30 w kolekcji) →
+            Otwórz mój lookbook (30 kreacji) →
           </button>
         </div>
       </div>

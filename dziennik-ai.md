@@ -127,3 +127,30 @@ Ten plik dokumentuje jawność współpracy zespołu z narzędziami AI na kursie
 - **Weryfikacja i decyzja człowieka:**
   - Użytkownik zatwierdził plan (`lets go!`).
   - Do weryfikacji po publikacji na `https://kukirin-67.github.io/`: przełączenie między Studniówką a Galą (brak powtórek), przełączenie między `Petite` a `Gruszka + XL` (natychmiastowa zmiana zdjęć na reprezentatywne modelki) oraz przejrzenie 30 stylizacji w wybranej okazji.
+
+### 11.12.2026 · Bramka G3 · Decyzja o pełnej elevacji brandingu DRESSBOX (logo, monogram, typografia editorialowa i spójny styl marki)
+- **Osoba prowadząca sesję:** Użytkownik repozytorium
+- **Narzędzie / model AI:** Antigravity
+- **Cel:** Podniesienie identyfikacji wizualnej aplikacji do poziomu pełnoprawnej, nowoczesnej marki modowej (własne logo i monogram `DRESSBOX`, favicon, typografia editorialowa, luksusowe detale i pełna spójność wizualna w całym 4-krokowym flow).
+- **Co zrobiło AI:**
+  - Przygotowało 5-punktowy plan rebrandingu obejmujący autorski znak graficzny (monogram pudełka/wieszaka + logotyp `DRESSBOX` i `app/icon.svg`), editorialowe parowanie fontów, odświeżenie wszystkich 4 ekranów flow oraz modali w duchu nowoczesnego domu mody (czerń, biel, architektoniczna szarość i jasny róż jako szlachetny akcent).
+- **Czego AI NIE zrobiło:**
+  - Nie zmodyfikowało jeszcze plików aplikacji — oczekuje na zatwierdzenie 5-punktowego planu przez człowieka.
+- **Weryfikacja i decyzja człowieka:**
+  - Użytkownik polecił podnieść branding DRESSBOX na poziom prawdziwej marki z własnym logo i dopracowanym stylem całej aplikacji.
+  - Oczekiwanie na akceptację planu przed wdrożeniem zmian.
+
+### 11.12.2026 · Bramka G3 · Wdrożenie pełnego brandingu DRESSBOX (logo, monogram, favicon, typografia editorialowa i system atelier)
+- **Osoba prowadząca sesję:** Użytkownik repozytorium
+- **Narzędzie / model AI:** Antigravity
+- **Cel:** Wdrożenie zatwierdzonego 5-punktowego planu rebrandingu podnoszącego DRESSBOX do poziomu dojrzałej, spójnej marki modowej.
+- **Co zrobiło AI:**
+  - Zaprojektowało i wdrożyło autorski monogram wektorowy `DB` (architektoniczna rama pudełka kapsułowego z minimalistycznym wieszakiem i jasnoróżowym punktem sygnaturowym `#E8AFC4`) oraz drukowany logotyp `DRESSBOX` w `components/BrandLogo.tsx` i favicon `app/icon.svg`.
+  - Wdrożyło typografię editorialową (`Cormorant Garamond` dla nagłówków i nazw kreacji + `Plus Jakarta Sans` dla interfejsu, self-hosted przez `next/font/google`) oraz dopracowany system stylów i niestandardowych suwaków `.maison-range` w `app/layout.tsx` i `app/globals.css`.
+  - Przeprojektowało spójnie wszystkie 4 kroki flow (`Header.tsx`, `StepOccasion.tsx`, `StepSilhouette.tsx`, `StepResults.tsx`, `StepCheckout.tsx`), ekran analizy AI w `app/page.tsx` oraz modale (`FittingStudioModal.tsx`, `WhyThisModal.tsx`) — numeracja edycji `ED. 01`–`04`, indeksy katalogowe `NO. 01`, „Karta Miary AI”, „Twój prywatny lookbook” i karta potwierdzenia pudełka `PASS #DB-2026-01`.
+  - Zaktualizowało `ASSETS.md` i `CLAUDE.md`, zweryfikowało kod przez `npm run lint` i `npx tsc --noEmit` oraz wdrożyło zmiany na GitHub Pages (`https://kukirin-67.github.io/`).
+- **Czego AI NIE zrobiło:**
+  - Nie dodawało zewnętrznych płatnych fontów ani zasobów bez otwartej licencji (użyte fonty są na otwartej licencji SIL OFL-1.1, a monogram i favicon są własnym projektem SVG).
+- **Weryfikacja i decyzja człowieka:**
+  - Użytkownik zaakceptował 5-punktowy plan (`let's go!`).
+  - Do weryfikacji na żywo pod `https://kukirin-67.github.io/`: odbiór nowego logo, faviconu, typografii editorialowej i spójności całego 4-krokowego doświadczenia marki DRESSBOX.
