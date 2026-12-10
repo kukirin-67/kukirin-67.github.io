@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "DRESSBOX — Szafa na Okazję dla Kobiet",
+  title: "DRESSBOX — Inteligentna wypożyczalnia kapsuł dla kobiet",
   description:
-    "Inteligentna wypożyczalnia gotowych kapsuł stylizacyjnych dla kobiet na studniówki, spotkania biznesowe, wesela i gale — wspierana przez AI i wirtualną przymierzalnię 3D/AR.",
+    "Inteligentna wypożyczalnia gotowych kapsuł stylizacyjnych dla kobiet na studniówki, spotkania biznesowe, wesela i gale — wspierana przez AI i wirtualną przymierzalnię AR.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

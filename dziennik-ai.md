@@ -85,3 +85,17 @@ Ten plik dokumentuje jawność współpracy zespołu z narzędziami AI na kursie
 - **Weryfikacja i decyzja człowieka:**
   - Użytkownik zatwierdził 5-punktowy plan („lets's go!”).
   - Do oceny użytkownika i zespołu po uruchomieniu `npm run dev`: spójność modernistycznego stylu, realizm fotografii i dodatków AR oraz wygoda 4-krokowego flow na telefonie (`375 px`).
+
+### 11.12.2026 · Bramka G2–G3 · Czysty branding DRESSBOX i naprawa publikacji GitHub Pages
+- **Osoba prowadząca sesję:** Użytkownik repozytorium
+- **Narzędzie / model AI:** Antigravity
+- **Cel:** Usunięcie oznaczeń UW i Zespołu 56 z interfejsu aplikacji (zostaje wyłącznie marka **DRESSBOX**) oraz naprawa GitHub Pages pod `https://kukirin-67.github.io/`, gdzie wyświetlał się `README.md` zamiast aplikacji Next.js.
+- **Co zrobiło AI:**
+  - Usunęło wzmianki o UW, Zespole 56 i „Szafie na Okazję” z tytułu strony (`app/layout.tsx`), stopki (`app/page.tsx`) oraz ekranu symulacji rezerwacji (`components/StepCheckout.tsx`), zachowując obowiązkową notę o trybie demo bez danych osobowych i bez płatności.
+  - Zdiagnozowało przez GitHub API, że repozytorium `kukirin-67/kukirin-67.github.io` miało włączony tryb `build_type: "legacy"` (Jekyll z `main /`), przez co nadpisywało zbudowaną aplikację plikiem `README.md`.
+  - Rozszerzyło `.github/workflows/deploy.yml` o wyzwalacz `release: [published]` (obok `push` na `main` i `workflow_dispatch`), przełączyło ustawienie GitHub Pages na `build_type: "workflow"` i zaktualizowało adres HTTPS w `CLAUDE.md`.
+- **Czego AI NIE zrobiło:**
+  - Nie usunęło formalnej dokumentacji kursowej z plików `SPEC.md`, `CLAUDE.md`, `ASSETS.md` i `dziennik-ai.md` (te pliki nie są wyświetlane użytkowniczce w aplikacji, a są wymagane w repozytorium).
+- **Weryfikacja i decyzja człowieka:**
+  - Użytkownik polecił usunąć branding UW/Zespołu 56 z aplikacji i naprawić publikację na GitHub Pages.
+  - Do weryfikacji po wdrożeniu: otwarcie `https://kukirin-67.github.io/` i potwierdzenie, że ładuje się aplikacja DRESSBOX (bez `README.md` i bez oznaczeń UW).

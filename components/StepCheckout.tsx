@@ -138,7 +138,7 @@ export function StepCheckout({
                     Mikro-ubezpieczenie od plam i uszkodzeń (+15 zł)
                   </p>
                   <p className="mt-0.5 text-[11px] text-[#686873]">
-                    Kwota orientacyjna [HIPOTEZA]. W cenie kapsuły zawarte jest
+                    Kwota orientacyjna (tryb demo). W cenie kapsuły zawarte jest
                     ekologiczne pranie po zwrocie oraz opcja „Wypożycz i Kup”.
                   </p>
                 </div>
@@ -151,7 +151,7 @@ export function StepCheckout({
               </label>
 
               <p className="rounded-xl border border-[#ecebf0] bg-white px-3.5 py-2.5 text-[11px] leading-relaxed text-[#62626c]">
-                <strong className="text-[#0c0c0f]">Prototyp edukacyjny:</strong>{" "}
+                <strong className="text-[#0c0c0f]">Tryb demonstracyjny DRESSBOX:</strong>{" "}
                 nie zbieramy danych osobowych i nie realizujemy prawdziwych
                 płatności.
               </p>
@@ -184,7 +184,7 @@ export function StepCheckout({
                   Twoja symulacja DRESSBOX jest zapisana
                 </h2>
                 <p className="mt-1 text-xs text-[#5e5860]">
-                  Kod demo: <strong className="text-[#0c0c0f]">#DB-DEMO-56</strong>{" "}
+                  Kod demo: <strong className="text-[#0c0c0f]">#DB-2026-01</strong>{" "}
                   · Kwota symulacji:{" "}
                   <strong className="text-[#0c0c0f]">{totalPrice} zł</strong>
                 </p>

@@ -67,7 +67,7 @@
 - **Działanie AI i 3D/AR w MVP:** interaktywna symulacja w przeglądarce (czat AI / wybór nastroju, deterministyczny silnik personalizacji, podgląd 3D/sylwetki + tryb AR z kamerą lub lokalnym zdjęciem — bez kluczy API w kodzie klienta).
 - **Kluczowe pliki dokumentacji:** [SPEC.md](./SPEC.md), [CLAUDE.md](./CLAUDE.md), [ASSETS.md](./ASSETS.md), [dziennik-ai.md](./dziennik-ai.md).
 - **Wymagania UI:** działa na telefonie (`375 px`), teksty po polsku, motyw `pink / gray / black`, panel **„Dlaczego to widzę?”** i **przycisk wyłączenia personalizacji**.
-- **Publikacja:** GitHub Pages (automatyczny workflow `.github/workflows/deploy.yml`) → `[DO UZUPEŁNIENIA — LINK HTTPS]`.
+- **Publikacja:** GitHub Pages (automatyczny workflow `.github/workflows/deploy.yml` w trybie GitHub Actions) → https://kukirin-67.github.io/
 
 ---
 
@@ -87,6 +87,7 @@
 | 10.12.2026 | G1–G2 | Przyjęcie strategii **„Women-First”** (linia męska w Etapie 2), motywu wizualnego `pink / gray / black`, architektury **Next.js + Tailwind CSS (GitHub Pages)** oraz symulowanego w przeglądarce AI + 3D/AR w prototypie MVP. | Skupienie na najbardziej zaangażowanym segmencie na starcie, wykorzystanie gotowego pipeline’u CI/CD repozytorium oraz gwarancja bezpieczeństwa (brak kluczy API w kodzie klienta). | Użytkownik / Zespół 56 (do akceptacji całego zespołu na kolejnym spotkaniu) |
 | 10.12.2026 | G2 | Doprecyzowanie wizji wizualnej i zakresu MVP: czarny nagłówek z białym napisem drukowanymi literami `DRESSBOX` po lewej, jasna paleta biało-szaro-jasnoróżowo-czarna z różowo-szarymi kafelkami okazji, fokus wyłącznie na kobiety, dodanie **studniówek** i dopasowania do **sylwetki**. | Spójny, kobiecy i butikowy charakter łączący studniówki ze spotkaniami biznesowymi oraz lepsze dopasowanie kroju przez stylistkę AI. | Użytkownik / Zespół 56 |
 | 11.12.2026 | G2–G3 | Przebudowa v2 („unslop”): zastąpienie ilustracji SVG i sztucznego obrotu 3D realistycznymi fotografiami studyjnymi i przezroczystymi dodatkami AR (PNG) oraz zmiana długiej scrollowanej strony na jedno spójne, 4-krokowe modernistyczne flow (`Okazja → Sylwetka → Kreacje → Rezerwacja`) z jasnym różem wyłącznie jako precyzyjnym akcentem. | Wyeliminowanie efektu szablonowego „slopu”, realizm prezentacji mody i natywne, proste doświadczenie aplikacji AI dla użytkowniczki. | Użytkownik / Zespół 56 |
+| 11.12.2026 | G2–G3 | Usunięcie oznaczeń UW i Zespołu 56 z interfejsu aplikacji (czysty branding **DRESSBOX**) oraz przełączenie GitHub Pages z trybu `legacy` (który wyświetlał `README.md`) na tryb `workflow` (GitHub Actions) z obsługą publikacji także przy GitHub Releases. | Spójny wizerunek marki **DRESSBOX** w aplikacji oraz prawidłowe serwowanie wyeksportowanej aplikacji Next.js pod `https://kukirin-67.github.io/`. | Użytkownik / Zespół 56 |
 
 ---
 

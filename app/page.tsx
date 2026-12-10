@@ -216,10 +216,10 @@ export default function Home() {
             <strong className="font-semibold tracking-[0.18em] text-[#0c0c0f]">
               DRESSBOX
             </strong>{" "}
-            · Zespół 56 „Szafa na Okazję” (WZ UW)
+            · Inteligentna wypożyczalnia kapsuł dla kobiet
           </span>
           <span>
-            Prototyp edukacyjny · Zero danych osobowych i brak prawdziwych
+            Tryb demonstracyjny · Bez danych osobowych i bez prawdziwych
             płatności
           </span>
         </div>
