@@ -83,7 +83,7 @@ export function WhyThisModal({
         )}
 
         <p className="mt-4 text-[11px] text-[#7c7c88]">
-          Dane działają wyłącznie lokalnie w tej sesji przeglądarki.
+          Twoje ustawienia sylwetki zostają wyłącznie na tym urządzeniu.
         </p>
 
         <div className="mt-6 flex items-center justify-between gap-3">

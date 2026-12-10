@@ -100,7 +100,7 @@ export function FittingStudioModal({
         }
       });
     } catch {
-      setCameraError("Brak dostępu do kamery — możesz wgrać zdjęcie lokalnie.");
+      setCameraError("Brak dostępu do kamery — możesz wgrać zdjęcie z urządzenia.");
     }
   }
 
@@ -420,7 +420,7 @@ export function FittingStudioModal({
                 </div>
 
                 <p className="text-[11px] text-[#7c7c88]">
-                  Przetwarzanie wyłącznie lokalnie w przeglądarce.
+                  Zdjęcie nie opuszcza Twojego urządzenia.
                 </p>
               </div>
 

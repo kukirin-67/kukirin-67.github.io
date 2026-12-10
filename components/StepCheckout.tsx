@@ -11,16 +11,16 @@ interface StepCheckoutProps {
   onStartOver: () => void;
 }
 
-const DEMO_SLOTS = [
+const DELIVERY_SLOTS = [
   { id: "slot-1", label: "Najbliższy weekend (Pt–Pn · 4 dni)" },
   { id: "slot-2", label: "Za 2 tygodnie (Czw–Nd · 4 dni)" },
   { id: "slot-3", label: "Termin wydarzenia / studniówka (Pt–Pn · 4 dni)" },
 ];
 
-const DEMO_LOCKERS = [
-  "Paczkomat WAW01M — Centrum (makieta)",
-  "Paczkomat WAW14A — Mokotów (makieta)",
-  "Paczkomat KRK08M — Stare Miasto (makieta)",
+const PICKUP_POINTS = [
+  "Paczkomat WAW01M — Warszawa Centrum",
+  "Paczkomat WAW14A — Warszawa Mokotów",
+  "Paczkomat KRK08M — Kraków Stare Miasto",
 ];
 
 export function StepCheckout({
@@ -28,8 +28,8 @@ export function StepCheckout({
   onBackToResults,
   onStartOver,
 }: StepCheckoutProps) {
-  const [selectedSlot, setSelectedSlot] = useState(DEMO_SLOTS[0].id);
-  const [selectedLocker, setSelectedLocker] = useState(DEMO_LOCKERS[0]);
+  const [selectedSlot, setSelectedSlot] = useState(DELIVERY_SLOTS[0].id);
+  const [selectedLocker, setSelectedLocker] = useState(PICKUP_POINTS[0]);
   const [microInsurance, setMicroInsurance] = useState(true);
   const [confirmed, setConfirmed] = useState(false);
 
@@ -93,7 +93,7 @@ export function StepCheckout({
                   Termin (4 dni)
                 </p>
                 <div className="divide-y divide-[#e6e5ea] border-y border-[#e6e5ea]">
-                  {DEMO_SLOTS.map((slot) => (
+                  {DELIVERY_SLOTS.map((slot) => (
                     <button
                       key={slot.id}
                       type="button"
@@ -112,14 +112,14 @@ export function StepCheckout({
 
               <div>
                 <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#70707a]">
-                  Odbiór i zwrot bez prania (makieta)
+                  Punkt odbioru i zwrotu
                 </p>
                 <select
                   value={selectedLocker}
                   onChange={(e) => setSelectedLocker(e.target.value)}
                   className="w-full border-b border-[#0a0a0d] bg-transparent py-2 text-xs text-[#0a0a0d] focus:outline-none"
                 >
-                  {DEMO_LOCKERS.map((locker) => (
+                  {PICKUP_POINTS.map((locker) => (
                     <option key={locker} value={locker}>
                       {locker}
                     </option>
@@ -140,8 +140,8 @@ export function StepCheckout({
               </label>
 
               <p className="text-[11px] text-[#7c7c88]">
-                Tryb demonstracyjny DRESSBOX — bez danych osobowych i bez
-                prawdziwych płatności.
+                Dostawa i zwrot bez prania w cenie · Płatność po odbiorze
+                pudełka.
               </p>
 
               <div className="flex items-end justify-between border-t border-[#0a0a0d] pt-5">
@@ -158,7 +158,7 @@ export function StepCheckout({
                   onClick={() => setConfirmed(true)}
                   className="bg-[#0a0a0d] px-7 py-4 text-[11px] font-semibold uppercase tracking-[0.22em] text-white transition hover:bg-[#23232a]"
                 >
-                  Zarezerwuj (demo)
+                  Zarezerwuj pudełko
                 </button>
               </div>
             </div>
@@ -176,11 +176,11 @@ export function StepCheckout({
                   Pudełko zarezerwowane
                 </h2>
                 <p className="mt-2 text-xs text-[#585864]">
-                  {DEMO_SLOTS.find((s) => s.id === selectedSlot)?.label} ·{" "}
+                  {DELIVERY_SLOTS.find((s) => s.id === selectedSlot)?.label} ·{" "}
                   {selectedLocker}
                 </p>
                 <p className="mt-3 text-sm font-semibold text-[#0a0a0d]">
-                  Razem: {totalPrice} zł (symulacja · zwrot bez prania)
+                  Razem: {totalPrice} zł · Zwrot bez prania w cenie
                 </p>
               </div>
 

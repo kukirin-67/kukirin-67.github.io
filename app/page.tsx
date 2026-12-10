@@ -210,8 +210,8 @@ export default function Home() {
       <footer className="bg-[#0a0a0d] px-4 py-5 text-[#9a9aa6] sm:px-8">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 sm:flex-row">
           <BrandLogo variant="light" size="sm" />
-          <span className="text-[10px] uppercase tracking-[0.18em]">
-            Tryb demo · Bez danych osobowych i płatności
+          <span className="text-[10px] uppercase tracking-[0.22em]">
+            © 2026 DRESSBOX · Atelier Kapsułowe AI
           </span>
         </div>
       </footer>

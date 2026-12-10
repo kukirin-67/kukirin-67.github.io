@@ -171,3 +171,17 @@ Ten plik dokumentuje jawność współpracy zespołu z narzędziami AI na kursie
 - **Weryfikacja i decyzja człowieka:**
   - Użytkownik poprosił o „unslop designu”, uproszczenie interfejsu, usunięcie zbędnych elementów i mocniejsze pokazanie brandingu.
   - Do weryfikacji na żywo pod `https://kukirin-67.github.io/`: ocena wizualna czystości wszystkich 4 kroków na komputerze i telefonie (`375 px`) oraz siły ekspozycji logo `DRESSBOX`.
+
+### 11.12.2026 · Bramka G3 · Usunięcie nachalnych napisów „demo / makieta / symulacja” z interfejsu
+- **Osoba prowadząca sesję:** Użytkownik repozytorium
+- **Narzędzie / model AI:** Antigravity
+- **Cel:** Wyczyszczenie interfejsu z napisów typu „Tryb demo”, „(makieta)”, „(demo)” i „(symulacja)”, aby aplikacja wyglądała jak autentyczna marka **DRESSBOX**, przy jednoczesnym zachowaniu braku zbierania danych osobowych i braku prawdziwych płatności.
+- **Co zrobiło AI:**
+  - Usunęło etykiety „Tryb demo”, „(makieta)”, „Zarezerwuj (demo)” i „(symulacja)” z `app/page.tsx` i `components/StepCheckout.tsx` oraz zastąpiło je naturalnym językiem marki (`© 2026 DRESSBOX · Atelier Kapsułowe AI`, `Punkt odbioru i zwrotu`, `Zarezerwuj pudełko`, `Dostawa i zwrot bez prania w cenie · Płatność po odbiorze pudełka`).
+  - Wygładziło komunikaty prywatności w `components/FittingStudioModal.tsx` i `components/WhyThisModal.tsx` na bardziej naturalne dla użytkowniczki.
+  - Zweryfikowało kod (`npm run lint`, `npx tsc --noEmit`) i wdrożyło poprawkę na GitHub Pages.
+- **Czego AI NIE zrobiło:**
+  - Nie dodawało pól na dane osobowe ani bramek płatniczych — aplikacja nadal nie zbiera żadnych danych osobowych ani nie pobiera opłat.
+- **Weryfikacja i decyzja człowieka:**
+  - Użytkownik zwrócił uwagę, aby nie obnosić się w UI z komunikatami o trybie demo.
+  - Do weryfikacji na żywo pod `https://kukirin-67.github.io/`: sprawdzenie stopki i kroku 04 (`Pudełko`) pod kątem naturalności komunikatów marki.
