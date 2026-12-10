@@ -54,18 +54,16 @@ Zgodnie z zasadami kursu wyraźnie oddzielamy obserwacje zespołu, dowody ze źr
 
 ---
 
-## 3. Grupa docelowa — strategia „Women-First”
+## 3. Grupa docelowa — wyłącznie kobiety
 
-W fazie MVP oraz pierwszego roku działalności projekt koncentruje się na strategii **„Women-First”** — inteligentnej wypożyczalni biznesowych i wieczorowych stylizacji dla kobiet aktywnych zawodowo i towarzysko.
+W fazie MVP projekt skupia się **wyłącznie na kobietach** — inteligentnej wypożyczalni gotowych kapsuł na najważniejsze wyjścia towarzyskie i zawodowe.
 
-| Segment priorytetowy (Etap 1) | Typowe okazje | Główna wartość DressBox |
+| Segment priorytetowy | Typowe okazje | Główna wartość DressBox |
 | --- | --- | --- |
-| **Kobiety w biznesie** | Negocjacje, prezentacje, wystąpienia, konferencje | Spójny dress code biznesowy dobrany przez AI w kilka sekund |
-| **Gościnie wydarzeń** | Wesela, bale, gale, rodzinne bankiety | Nowa kreacja wieczorowa + dodatki bez kosztu zakupu na jeden raz |
-| **Delegacje służbowe** | Krótkie wyjazdy firmowe | Gotowe kapsuły odbierane na miejscu, bez ciężkiej walizki |
-| **Studentki i młode profesjonalistki** | Obrony prac, rozmowy o pracę, staże | Stylowy wygląd dopasowany do budżetu studenckiego |
-
-- **Etap 2 (ekspansja):** uruchomienie linii męskiej (garnitury i dodatki) w kolejnych latach rozwoju produktu.
+| **Studniówki i bale** | Studniówka, półmetek, bal maturalny lub studencki | Wyjątkowa kreacja + dopasowane dodatki do sylwetki bez wydawania kilkuset złotych na jeden wieczór |
+| **Kobiety w biznesie** | Spotkania biznesowe, negocjacje, prezentacje, konferencje | Spójny dress code biznesowy dobrany przez AI w kilka sekund |
+| **Gościnie wydarzeń** | Wesela, gale, rodzinne bankiety | Nowa kreacja wieczorowa + dodatki bez zagracania szafy |
+| **Studentki i młode profesjonalistki** | Obrony prac, rozmowy o pracę, krótkie delegacje | Stylowy wygląd dopasowany do sylwetki i budżetu |
 
 ---
 
@@ -84,13 +82,13 @@ flowchart LR
 ### 4.2. Opis kluczowych ekranów MVP
 
 1. **Ekran startowy (Hero + wejście dwutorowe):**
+   - Czarny górny pasek nawigacyjny z białym napisem drukowanymi literami **`DRESSBOX`** po lewej stronie oraz globalnym przełącznikiem **„Personalizacja: WŁ. / WYŁ.”**.
    - Natychmiastowy wybór jednej z dwóch szybkich ścieżek:
-     - **„Porozmawiaj z AI”** — krótki, interaktywny czat stylisty AI w przeglądarce (np. „Idę na wesele w maju w stylu glamour, budżet do 150 zł” lub gotowe szybkie podpowiedzi).
-     - **„Wybierz swój nastrój”** — wizualne kafelki nastroju/klimatu (np. *Pewna siebie / Power Business*, *Nowoczesna elegancja*, *Wieczorowy blask*, *Minimalistyczny szyk*) + wybór okazji, pory roku i przedziału budżetu.
-   - Globalny przełącznik **„Personalizacja: WŁ. / WYŁ.”** widoczny od początku w górnym pasku.
-2. **Krok dopasowania rozmiaru:**
-   - Wybór wzrostu (suwak lub przedział cm) oraz 1–2 marek noszonych na co dzień (np. Zara, Mango, Reserved, Massimo Dutti, H&M) wraz ze swoim typowym rozmiarem (`XS`–`XL`).
-   - System przelicza dopasowanie rozmiarówki i wskazuje sugerowany rozmiar zestawu z informacją o pewności dopasowania.
+     - **„Porozmawiaj z AI”** — krótki, interaktywny czat stylistki AI w przeglądarce pytający, na jaką okazję się szykujesz i jakiego ubrania potrzebujesz (np. „Szykuję się na studniówkę, mam sylwetkę klepsydry, budżet do 170 zł” lub gotowe szybkie podpowiedzi).
+     - **„Wybierz szafę na okazję”** — różowo-szare kafelki okazji (np. *Studniówka*, *Spotkanie biznesowe*, *Wesele i gala*, *Obrona i wyjazd*) oraz wybór nastroju/klimatu, pory roku i przedziału budżetu.
+2. **Krok dopasowania sylwetki i rozmiaru:**
+   - Wybór typu sylwetki / preferowanego kroju (np. *Klepsydra*, *Gruszka*, *Prostokąt*, *Jabłko*, *Drobna / Petite*), wzrostu (suwak cm) oraz 1–2 marek noszonych na co dzień (np. Zara, Mango, Reserved, Massimo Dutti, H&M) wraz z typowym rozmiarem (`XS`–`XL`).
+   - System przelicza dopasowanie kroju i rozmiarówki, wskazując sugerowany rozmiar zestawu oraz fason najlepiej pracujący z sylwetką.
 3. **Ekran wyników — 3 gotowe kapsuły (w kilka sekund):**
    - 3 zróżnicowane propozycje kompletnych zestawów (element główny: suknia lub garnitur damski + dopasowane dodatki: torebka, okulary/biżuteria).
    - Każda karta zawiera: nazwę kapsuły, cenę za 4 dni `[HIPOTEZA]`, proponowany rozmiar, listę elementów, przycisk **„Przymierz w 3D/AR”**, przycisk **„Dlaczego to widzę?”** oraz przycisk symulacji rezerwacji.
@@ -111,10 +109,11 @@ flowchart LR
 Aby prototyp działał szybko, stabilnie i bezpiecznie na statycznym hostingu GitHub Pages (bez przechowywania kluczy API w kodzie klienta), w MVP stosujemy **interaktywną symulację AI w przeglądarce**:
 - **Parser intencji czatu AI (`lib/chat-stylist.ts`):** rozpoznaje w wiadomości użytkowniczki słowa kluczowe dot. okazji (wesele, gala, obrona, biznes, delegacja), pory roku, nastroju i budżetu, a następnie zadaje maksymalnie 1–2 pytania doprecyzowujące lub natychmiast generuje 3 rekomendacje.
 - **Deterministyczny silnik punktowy (`lib/personalization.ts`):** ocenia kapsuły z lokalnego katalogu (`data/capsules.ts`) według jawnych wag:
-  - zgodność z okazją i dress code’em (`40%`),
-  - zgodność z wybranym nastrojem / stylem (`25%`),
-  - dopasowanie do budżetu (`20%`),
-  - zgodność z porą roku (`15%`).
+  - zgodność z okazją i dress code’em (`35%`),
+  - dopasowanie kroju do wybranej sylwetki (`25%`),
+  - zgodność z wybranym nastrojem / stylem (`20%`),
+  - dopasowanie do budżetu (`15%`),
+  - zgodność z porą roku (`5%`).
 - **Mapowanie rozmiaru (`lib/sizing.ts`):** przelicza podaną markę i rozmiar referencyjny + wzrost na rekomendowany rozmiar kapsuły wraz z krótkim wyjaśnieniem (np. „Zara M + 168 cm → sugerujemy rozmiar M / długość regular”).
 
 ### 5.2. Wymagane mechanizmy kontroli i wyjaśnialności (zgodnie z sylabusem i `CLAUDE.md`)
@@ -129,21 +128,22 @@ Aby prototyp działał szybko, stabilnie i bezpiecznie na statycznym hostingu Gi
 
 ---
 
-## 6. System wizualny i wymagania UX (`pink / gray / black`)
+## 6. System wizualny i wymagania UX (`white / gray / blush pink / black`)
 
-W przeciwieństwie do roboczych slajdów PDF (zieleń i beż), docelowy prototyp **DressBox** przyjmuje nowoczesną, modową estetykę w palecie **różowy, szary i czarny (`pink / gray / black`)**.
+Docelowy prototyp **DRESSBOX** przyjmuje lekką, butikową, kobiecą estetykę opartą na czterech kolorach: **białym, szarym, jasnoróżowym (pudrowym) oraz czarnym**. Górny pasek aplikacji jest **czarny** z wyraźnym, **białym napisem drukowanymi literami `DRESSBOX`** po lewej stronie, a okienka wyboru szaf na okazje utrzymane są w miękkiej, **różowo-szarej** kolorystyce z ciemnym, kontrastowym tekstem.
 
-### 6.1. Paleta kolorystyczna (proponowane tokeny CSS / Tailwind)
+### 6.1. Paleta kolorystyczna (tokeny CSS / Tailwind)
 
 | Rola tokenu | Nazwa robocza | Wartość HEX | Zastosowanie |
 | --- | --- | --- | --- |
-| Główne tło (dark editorial) | Obsidian Black | `#0B0B0E` | Sekcje hero, tło przymierzalni 3D/AR, nagłówki premium |
-| Powierzchnie kart (dark) | Charcoal Gray | `#16161B` | Karty kapsuł, panel czatu AI, modale |
-| Powierzchnie pomocnicze / tło jasne | Soft Gray / Mist | `#F4F4F6` / `#26262E` | Sekcje informacyjne, obramowania, pola formularzy |
-| Tekst drugorzędny | Neutral Gray | `#A1A1AA` (na czarnym) / `#52525B` (na jasnym) | Opisy, etykiety metadanych, mikrocopy |
-| Główny akcent | Fashion Pink | `#EC4899` | Główne przyciski CTA, aktywne stany, wskaźnik AI |
-| Akcent miękki / hover | Blush Pink | `#F472B6` / `#FCE7F3` | Badge’e dopasowania, podświetlenia kart, tagi nastroju |
-| Tekst główny | Crisp White / Ink Black | `#FAFAFA` / `#09090B` | Nagłówki i treść o kontraście ≥ 4.5:1 (WCAG AA) |
+| Pasek nagłówka i główne CTA | Jet Black | `#111114` | Czarny górny pasek z białym logo `DRESSBOX`, przyciski akcji, mocne akcenty |
+| Główne tło strony | Pure White | `#FFFFFF` | Tło główne, przestrzeń prezentacji kapsuł i stylizacji |
+| Tło sekcji i kart szarych | Soft Mist Gray | `#F3F3F5` / `#E5E5EA` | Tło sekcji, obramowania kart, neutralne elementy różowo-szarych okienek |
+| Okienka okazji i akcent kobiecy | Blush Light Pink | `#FADCE6` / `#F7E8EE` | Różowo-szare kafelki wyboru szaf na okazje, badge’e AI, delikatne gradienty |
+| Akcent aktywny / hover | Dusty Rose | `#D98CA5` | Aktywne obramowania wybranych kafelków, wskaźniki dopasowania |
+| Tekst główny | Ink Black | `#141417` | Nagłówki i treść na jasnym i różowo-szarym tle (kontrast ≥ 4.5:1) |
+| Tekst drugorzędny | Slate Gray | `#55555E` | Opisy, etykiety metadanych, mikrocopy |
+| Tekst na czarnym tle | Crisp White | `#FFFFFF` | Białe drukowane logo `DRESSBOX` i etykiety w czarnym nagłówku |
 
 ### 6.2. Zasady UX i dostępności
 - **Mobile-first (`375 px`):** wszystkie widoki, czat z AI, karty kapsuł, panel „Dlaczego to widzę?” oraz przymierzalnia 3D/AR muszą działać wygodnie na ekranie o szerokości `375 px` bez poziomego przewijania.

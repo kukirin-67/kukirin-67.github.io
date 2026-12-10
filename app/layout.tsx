@@ -1,29 +1,18 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
 export const metadata: Metadata = {
-  title: "Dress Box",
-  description: "Plain Next.js app deployed to GitHub Pages",
+  title: "DRESSBOX — Szafa na Okazję dla Kobiet",
+  description:
+    "Inteligentna wypożyczalnia gotowych kapsuł stylizacyjnych dla kobiet na studniówki, spotkania biznesowe, wesela i gale — wspierana przez AI i wirtualną przymierzalnię 3D/AR.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="pl" className="h-full antialiased">
+      <body className="min-h-full flex flex-col bg-white text-[#141417]">
+        {children}
+      </body>
     </html>
   );
 }

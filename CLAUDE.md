@@ -12,10 +12,10 @@
 - **Obszar poszukiwań (G0):** Dostępność ubrań i dodatków na specjalne okazje (spotkania biznesowe, gale, wesela, obrony, delegacje służbowe) bez konieczności kupowania drogich rzeczy na jeden raz.
 - **Problem (od G1) `[HIPOTEZA]`:** „Młoda osoba przygotowująca się do ważnego wydarzenia (np. wesela, obrony pracy, gali, spotkania biznesowego) chce wyglądać stylowo i adekwatnie do dress code’u, ale nie chce wydawać kilkuset złotych na ubranie, które założy raz, ani marnować czasu na chodzenie po galeriach”.
 - **Job To Be Done `[HIPOTEZA]`:** „Kiedy zbliża się ważne wydarzenie wymagające odpowiedniego stroju, chcę szybko wypożyczyć idealnie dopasowany zestaw ubrań i dodatków, żeby wyglądać świetnie bez przepłacania i zagracania szafy”.
-- **Produkt (od G2) — koncepcja:** **„DressBox”** — inteligentna wypożyczalnia biznesowych i wieczorowych zestawów kapsułowych dla kobiet (strategia **„Women-First”**, linia męska w Etapie 2). Po kliknięciu użytkowniczka rozmawia z AI lub wybiera swój nastrój i po kilku sekundach dostaje 3 dopasowane propozycje.
-- **Personalizacja:** Typ wydarzenia, nastrój/preferowany styl, pora roku, budżet, wzrost oraz rozmiary z marek noszonych przez klientkę → algorytm układa 3 gotowe kapsuły (ubranie + dodatki), dobiera rozmiar, wyjaśnia rekomendację w panelu **„Dlaczego to widzę?”** i pozwala wyłączyć personalizację.
+- **Produkt (od G2) — koncepcja:** **„DRESSBOX”** — inteligentna wypożyczalnia kapsułowych stylizacji wyłącznie dla kobiet (studniówki, spotkania biznesowe, wesela/gale, obrony). Po wejściu użytkowniczka rozmawia z AI lub wybiera różowo-szary kafelek okazji, określa sylwetkę oraz rozmiar z marek i dostaje 3 dopasowane kapsuły.
+- **Personalizacja:** Typ wydarzenia (w tym studniówka i spotkanie biznesowe), typ sylwetki, nastrój/preferowany styl, pora roku, budżet, wzrost oraz rozmiary z marek noszonych przez klientkę → algorytm układa 3 gotowe kapsuły (ubranie + dodatki), dobiera rozmiar, wyjaśnia rekomendację w panelu **„Dlaczego to widzę?”** i pozwala wyłączyć personalizację.
 - **Wirtualizacja:** TAK — wirtualna przymierzalnia 3D/AR pozwalająca obejrzeć zestaw na sylwetce oraz przymierzyć dodatki (torebkę, okulary, biżuterię) w kamerze telefonu (**„Zobacz u siebie”**), z lokalnym trybem awaryjnym (wgrane zdjęcie / podgląd demo).
-- **Motyw wizualny:** `pink / gray / black` (różowy, szary, czarny).
+- **Motyw wizualny:** `white / gray / blush pink / black` — czarny górny pasek z białym napisem drukowanymi literami **`DRESSBOX`** po lewej, białe/szare tło i różowo-szare kafelki wyboru szaf na okazje.
 - **Niewiadome:** Logistyka prania i zwrotów, koszt ubezpieczenia od zniszczeń, dokładna marża i gotowość klientek do wypożyczania zamiast kupowania.
 
 ---
@@ -85,6 +85,7 @@
 | --- | --- | --- | --- | --- |
 | 30.11.20216 *(uwaga: literówka w oryginalnym wpisie — do potwierdzenia daty)* | G0 | Wybór obszaru: dostępność ubrań i dodatków na specjalne okazje w modelu wypożyczalni. | `[HIPOTEZA]` Klienci nie chcą kupować drogich ubrań na jedno wyjście i tracą czas na dopasowanie stylizacji. | Zespół 56 „COOKIErin” *(do weryfikacji spójności z „Szafa na Okazję”)* |
 | 10.12.2026 | G1–G2 | Przyjęcie strategii **„Women-First”** (linia męska w Etapie 2), motywu wizualnego `pink / gray / black`, architektury **Next.js + Tailwind CSS (GitHub Pages)** oraz symulowanego w przeglądarce AI + 3D/AR w prototypie MVP. | Skupienie na najbardziej zaangażowanym segmencie na starcie, wykorzystanie gotowego pipeline’u CI/CD repozytorium oraz gwarancja bezpieczeństwa (brak kluczy API w kodzie klienta). | Użytkownik / Zespół 56 (do akceptacji całego zespołu na kolejnym spotkaniu) |
+| 10.12.2026 | G2 | Doprecyzowanie wizji wizualnej i zakresu MVP: czarny nagłówek z białym napisem drukowanymi literami `DRESSBOX` po lewej, jasna paleta biało-szaro-jasnoróżowo-czarna z różowo-szarymi kafelkami okazji, fokus wyłącznie na kobiety, dodanie **studniówek** i dopasowania do **sylwetki**. | Spójny, kobiecy i butikowy charakter łączący studniówki ze spotkaniami biznesowymi oraz lepsze dopasowanie kroju przez stylistkę AI. | Użytkownik / Zespół 56 |
 
 ---
 

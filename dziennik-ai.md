@@ -37,3 +37,33 @@ Ten plik dokumentuje jawność współpracy zespołu z narzędziami AI na kursie
   - Użytkownik wybrał w ankiecie: strategię **„Women-First”** (linia męska w Etapie 2), architekturę **Next.js + Tailwind CSS (GitHub Pages)**, **interaktywną symulację AI + 3D/AR w przeglądarce** (bez kluczy API w kodzie) oraz komplet 4 plików dokumentacji.
   - Użytkownik zatwierdził plan realizacji przed utworzeniem plików.
   - Do weryfikacji całego zespołu pozostają pola `[DO UZUPEŁNIENIA]` (numer sekcji, link do galerii bramek, docelowy URL HTTPS, korekta daty `30.11.20216` i nazwy zespołu w pierwszym wpisie dziennika).
+
+### 10.12.2026 · Bramka G2–G3 · Budowa kompletnego prototypu MVP aplikacji DRESSBOX
+- **Osoba prowadząca sesję:** Użytkownik repozytorium (w imieniu Zespołu 56)
+- **Narzędzie / model AI:** Antigravity
+- **Cel:** Zaktualizowanie wizji wizualnej (czarny pasek nagłówka z białym napisem drukowanymi literami `DRESSBOX` po lewej, paleta biało-szaro-jasnoróżowo-czarna, różowo-szare okienka wyboru szaf na okazje, fokus na kobiety — w tym studniówki i spotkania biznesowe — oraz dobór do sylwetki) i zbudowanie gotowej, działającej aplikacji Next.js.
+- **Co zrobiło AI:**
+  - Zaktualizowało `SPEC.md` i `CLAUDE.md` pod nową paletę wizualną, studniówki oraz kryterium dopasowania do sylwetki.
+  - Utworzyło katalog 8 kobiecych kapsuł i reguł rozmiarówki w `data/capsules.ts` oraz logikę AI i personalizacji w `lib/sizing.ts`, `lib/personalization.ts` i `lib/chat-stylist.ts` (100% lokalnie w przeglądarce, bez kluczy API).
+  - Zbudowało kompletny interfejs aplikacji w `app/layout.tsx`, `app/globals.css`, `app/page.tsx` oraz komponentach `Header.tsx`, `StylistEntry.tsx`, `SizeMatcher.tsx`, `CapsuleIllustration.tsx`, `CapsuleGrid.tsx`, `WhyThisModal.tsx`, `VirtualTryOn.tsx` (widok 3D/sylwetka + AR „Zobacz u siebie” z kamerą i lokalnym zdjęciem/demo) oraz `RentalCheckoutDemo.tsx`.
+  - Zaktualizowało rejestr licencji `ASSETS.md` (własne ilustracje SVG i fonty systemowe) oraz zweryfikowało aplikację przez `npm run lint`, `tsc --noEmit` i statyczny eksport `npm run build`.
+- **Czego AI NIE zrobiło:**
+  - Nie podłączało zewnętrznych kluczy API ani backendu (zgodnie z zasadą bezpieczeństwa kursu).
+  - Nie dodawało zdjęć z roboczych prezentacji PDF o niezweryfikowanej licencji.
+  - Nie wdrażało zmian na GitHub (nie wykonano `git commit` ani `git push`).
+- **Weryfikacja i decyzja człowieka:**
+  - Użytkownik opisał wizję kolorystyczną i produktową oraz zaakceptował realizację aplikacji podzieloną na fazy.
+  - Do weryfikacji przez zespół pozostaje przetestowanie prototypu na telefonie (`375 px`), akceptacja wizualna przez Projektantkę (Małgorzatę) oraz publikacja przez Tech Leada (Alicję).
+
+### 11.12.2026 · Bramka G2–G3 · Decyzja o przebudowie UX/UI („unslop”), realistycznych zdjęciach i jednym spójnym flow
+- **Osoba prowadząca sesję:** Użytkownik repozytorium (w imieniu Zespołu 56)
+- **Narzędzie / model AI:** Antigravity
+- **Cel:** Zastąpienie pierwszej, przegadanej i opartej na ilustracjach SVG wersji prototypu realistycznym, modernistycznym i spójnym doświadczeniem aplikacji (jedno prowadzone flow krok po kroku zamiast długiej scrollowanej strony).
+- **Co zrobiło AI:**
+  - Zebrało uwagi jakościowe użytkownika (odrzucenie ilustracji SVG jako „slop”, odrzucenie kręcącego się płaskiego modelu 3D oraz prostokątnej nakładki AR, zmiana architektury z długiej strony na pełnoekranowe flow krok po kroku, ograniczenie jasnego różu do roli precyzyjnego akcentu).
+  - Przygotowało zaktualizowany 5-punktowy plan przebudowy obejmujący generowanie realistycznych fotografii studyjnych kapsuł oraz fotorealistycznych dodatków (do wpisania w `ASSETS.md`), przeprojektowanie aplikacji w 4-etapowe flow (Okazja/AI → Sylwetka i rozmiar → 3 realistyczne kreacje → Realistyczna przymiarka / rezerwacja demo) i modernistyczny lifting UI.
+- **Czego AI NIE zrobiło:**
+  - Nie zmodyfikowało jeszcze kodu aplikacji ani nie wygenerowało jeszcze nowych zdjęć — oczekuje na akceptację zaktualizowanego planu przez człowieka.
+- **Weryfikacja i decyzja człowieka:**
+  - Użytkownik ocenił wersję v1 jako zbyt szablonową („slop”) i zdecydował o przejściu na realistyczne wizualia, modernistyczny minimalizm z różowym akcentem oraz jedno spójne flow bez scrollowanej strony.
+  - Oczekiwanie na zatwierdzenie nowego 5-punktowego planu realizacji.
