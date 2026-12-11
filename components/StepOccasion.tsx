@@ -1,7 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import { MoodId, OCCASION_CARDS, OccasionId } from "@/data/capsules";
+import { CAPSULES, MoodId, OCCASION_CARDS, OccasionId } from "@/data/capsules";
 import { assetPath } from "@/lib/assets";
 import { analyzeStylistMessage } from "@/lib/chat-stylist";
 import { UserPreferences } from "@/lib/personalization";
@@ -141,7 +141,7 @@ export function StepOccasion({
                   </h2>
                 </div>
                 <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.14em] text-[#6d6268] transition-transform group-hover:translate-x-1">
-                  30 →
+                  {card.count} →
                 </span>
               </div>
             </button>
@@ -156,7 +156,7 @@ export function StepOccasion({
             onClick={onSkipToResults}
             className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#0a0a0d] underline decoration-[#e8afc4] underline-offset-4"
           >
-            Otwórz pełny katalog (120) →
+            Otwórz pełny katalog ({CAPSULES.length}) →
           </button>
         </div>
       )}

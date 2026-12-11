@@ -92,7 +92,7 @@ export function rankCapsules(
     sizeRecommendation.recommendedSize
   );
 
-  // Neutral catalog when AI personalization is OFF (all 120 capsules in fixed order)
+  // Neutral catalog when AI personalization is OFF (all studio capsules in fixed order)
   if (!personalizationEnabled) {
     return CAPSULES.map((capsule) => ({
       capsule,
@@ -114,7 +114,7 @@ export function rankCapsules(
     MOOD_OPTIONS.find((m) => m.id === prefs.mood)?.label ?? prefs.mood;
   const targetProfileLabel = MODEL_PROFILE_LABELS[targetProfile];
 
-  // Strictly disjoint collection: ONLY capsules belonging to the chosen occasion (30 unique items!)
+  // Strictly disjoint collection: ONLY capsules belonging to the chosen occasion
   const occasionPool = CAPSULES.filter((c) => c.occasion === prefs.occasion);
 
   const scored: ScoredCapsule[] = occasionPool.map((capsule) => {
@@ -159,7 +159,7 @@ export function rankCapsules(
       label: `Kolekcja: ${occasionLabel}`,
       points: 20,
       maxPoints: 20,
-      detail: `Kreacja z dedykowanej, 30-elementowej kolekcji „${occasionLabel}”`,
+      detail: `Kreacja z dedykowanej, ${occasionPool.length}-elementowej kolekcji „${occasionLabel}”`,
     });
 
     // 4. Mood / style alignment (12 pts)

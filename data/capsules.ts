@@ -73,6 +73,7 @@ export interface OccasionCardMeta {
   title: string;
   subtitle: string;
   countLabel: string;
+  count: number;
   previewImage: string;
 }
 
@@ -89,38 +90,45 @@ export interface MoodMeta {
   description: string;
 }
 
+const countByOccasion = (occ: OccasionId): number =>
+  CAPSULE_SEEDS.filter((s) => s.occasion === occ).length;
+
 export const OCCASION_CARDS: OccasionCardMeta[] = [
   {
     id: "studniowka",
     code: "01",
     title: "Studniówka i bal",
-    subtitle: "30 unikalnych kreacji balowych i studniówkowych",
-    countLabel: "30 stylizacji",
+    subtitle: `${countByOccasion("studniowka")} unikalnych kreacji balowych i studniówkowych`,
+    countLabel: `${countByOccasion("studniowka")} stylizacji`,
+    count: countByOccasion("studniowka"),
     previewImage: "/images/capsules/rose-velvet-prom.jpg",
   },
   {
     id: "biznes",
     code: "02",
     title: "Spotkanie biznesowe",
-    subtitle: "30 garniturów, marynarek i sukienek executive",
-    countLabel: "30 stylizacji",
+    subtitle: `${countByOccasion("biznes")} garniturów, marynarek i sukienek executive`,
+    countLabel: `${countByOccasion("biznes")} stylizacji`,
+    count: countByOccasion("biznes"),
     previewImage: "/images/capsules/power-graphite-suit.jpg",
   },
   {
     id: "wesele-gala",
     code: "03",
     title: "Wesele i gala",
-    subtitle: "30 odrębnych sukien galowych i koktajlowych",
-    countLabel: "30 stylizacji",
+    subtitle: `${countByOccasion("wesele-gala")} odrębnych sukien galowych i koktajlowych`,
+    countLabel: `${countByOccasion("wesele-gala")} stylizacji`,
+    count: countByOccasion("wesele-gala"),
     previewImage: "/images/capsules/silver-mist-midi.jpg",
   },
   {
     id: "obrona-delegacja",
     code: "04",
     title: "Obrona i wyjazd",
-    subtitle: "30 smart-eleganckich kapsuł bez ciężkiej walizki",
-    countLabel: "30 stylizacji",
-    previewImage: "/images/capsules/ivory-tailored-set.jpg",
+    subtitle: `${countByOccasion("obrona-delegacja")} smart-eleganckich kapsuł bez ciężkiej walizki`,
+    countLabel: `${countByOccasion("obrona-delegacja")} stylizacji`,
+    count: countByOccasion("obrona-delegacja"),
+    previewImage: "/images/capsules/rose-quartz-blazer.jpg",
   },
 ];
 

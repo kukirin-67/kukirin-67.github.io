@@ -185,3 +185,18 @@ Ten plik dokumentuje jawność współpracy zespołu z narzędziami AI na kursie
 - **Weryfikacja i decyzja człowieka:**
   - Użytkownik zwrócił uwagę, aby nie obnosić się w UI z komunikatami o trybie demo.
   - Do weryfikacji na żywo pod `https://kukirin-67.github.io/`: sprawdzenie stopki i kroku 04 (`Pudełko`) pod kątem naturalności komunikatów marki.
+
+### 11.12.2026 · Bramka G3 · Ujednolicenie całego lookbooka do 56 pełnosylwetkowych zdjęć studyjnych na szarym tle
+- **Osoba prowadząca sesję:** Użytkownik repozytorium
+- **Narzędzie / model AI:** Antigravity
+- **Cel:** Usunięcie niespójnych zdjęć katalogowych (różne tła, ujęcia samych ubrań, przesadzone pozy) i zastąpienie ich w 100% spójną, luksusową serią studyjną w stylu pierwszych 8 zdjęć: europejskie modelki stojące od stóp do głów w spokojnych pozach na jednolitym jasnoszarym tle (`#E4E4E7`), z zachowaniem różnorodności sylwetek (`Petite`, `XS–M`, `L–XL Curvy`).
+- **Co zrobiło AI:**
+  - Wygenerowało 12 spójnych plansz studyjnych 2×2 (48 nowych kreacji) narzędziem `image-generator`, sprawdziło wizualnie każdą planszę i pocięło ją dwuetapowo narzędziem `sips` na 48 pojedynczych, ostrych kadrów 3:4 (`648×864`, łącznie 3,4 MB) w `public/images/catalog/st-*.jpg`, usuwając wszystkie 112 wcześniejszych zdjęć Pexels.
+  - Połączyło 48 nowych kadrów z 8 pierwotnymi kadrami z `public/images/capsules/` w dokładnie **56 rozłącznych kapsuł** (`data/catalog-seeds.ts`) — po **14 unikalnych stylizacji na każdą okazję** (`Studniówka i bal`, `Wesele i gala`, `Spotkanie biznesowe`, `Obrona i wyjazd`) z reprezentacją `L–XL Curvy`, `Petite` i `XS–M` w każdej okazji.
+  - Zaktualizowało `data/capsules.ts`, `components/StepOccasion.tsx`, `components/StepResults.tsx`, `lib/personalization.ts` i `lib/chat-stylist.ts`, aby wszystkie liczniki kreacji pobierały się dynamicznie z rzeczywistego katalogu, oraz zaktualizowało `ASSETS.md` i `CLAUDE.md`.
+  - Zweryfikowało kod narzędziami `npm run lint` i `npx tsc --noEmit` (0 błędów) i wdrożyło aktualizację na GitHub Pages.
+- **Czego AI NIE zrobiło:**
+  - Nie wygenerowało kolejnych 64 zdjęć do pełnych 30 kreacji na okazję w tej samej sesji, ponieważ po 12 planszach (48 nowych kreacjach) zadziałał 5-godzinny limit generatora obrazów (`HTTP 429`); zamiast wrzucać niespójne zdjęcia ze stocka, zachowano 100% czystości studyjnej (14 unikalnych stylizacji na każdą okazję) z możliwością łatwego dogenerowania kolejnych paczek po resecie limitu.
+- **Weryfikacja i decyzja człowieka:**
+  - Użytkownik poprosił o jednolite, stojące od stóp do głów kadry europejskich modelek na szarym tle w spokojnych pozach, w stylu pierwotnej serii.
+  - Do weryfikacji na żywo pod `https://kukirin-67.github.io/`: spójność wizualna wszystkich 4 okazji (`po 14 kreacji`), przełączanie sylwetek `Petite` / `XS–M` / `Gruszka XL` oraz decyzja, czy po resecie limitu (za ok. 5 h) rozszerzyć tę samą serię studyjną do 30 kreacji na okazję.

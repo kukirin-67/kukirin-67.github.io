@@ -219,8 +219,9 @@ export function analyzeStylistMessage(
   }
 
   const finalOccasion = updates.occasion ?? currentPrefs.occasion;
-  const occasionName =
-    OCCASION_CARDS.find((o) => o.id === finalOccasion)?.title ?? "to wydarzenie";
+  const occasionMeta = OCCASION_CARDS.find((o) => o.id === finalOccasion);
+  const occasionName = occasionMeta?.title ?? "to wydarzenie";
+  const occasionCount = occasionMeta?.count ?? 14;
 
   if (detectedTags.length === 0) {
     return {
@@ -233,7 +234,7 @@ export function analyzeStylistMessage(
   }
 
   return {
-    reply: `Gotowe! Ustawiłam dedykowaną kolekcję 30 stylizacji „${occasionName}” z dopasowaniem reprezentacji sylwetki i rozmiaru.`,
+    reply: `Gotowe! Ustawiłam dedykowaną kolekcję ${occasionCount} stylizacji „${occasionName}” z dopasowaniem reprezentacji sylwetki i rozmiaru.`,
     updates,
     detectedTags,
     readyToShowCapsules: true,

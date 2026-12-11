@@ -4,6 +4,7 @@ import { useState } from "react";
 import {
   BODY_SHAPES,
   BodyShapeId,
+  CAPSULES,
   OCCASION_CARDS,
   OccasionId,
   SIZE_OPTIONS,
@@ -35,13 +36,14 @@ export function StepResults({
   onOpenFittingStudio,
   onSelectForCheckout,
 }: StepResultsProps) {
-  const [viewMode, setViewMode] = useState<"top3" | "all30">("top3");
+  const [viewMode, setViewMode] = useState<"top3" | "all">("top3");
   const [neutralOccasion, setNeutralOccasion] = useState<"all" | OccasionId>(
     "all"
   );
 
-  const occasionTitle =
-    OCCASION_CARDS.find((o) => o.id === preferences.occasion)?.title ?? "";
+  const occasionMeta = OCCASION_CARDS.find((o) => o.id === preferences.occasion);
+  const occasionTitle = occasionMeta?.title ?? "";
+  const occasionCount = rankedCapsules.length;
 
   const displayed = personalizationEnabled
     ? viewMode === "top3"
@@ -59,7 +61,7 @@ export function StepResults({
           <p className="text-[10px] font-semibold uppercase tracking-[0.3em] text-[#70707a]">
             {personalizationEnabled
               ? `03 · ${occasionTitle}`
-              : "KATALOG NEUTRALNY · 120 KREACJI"}
+              : `KATALOG NEUTRALNY · ${CAPSULES.length} KREACJI`}
           </p>
           <h1 className="font-display mt-1.5 text-3xl font-normal text-[#0a0a0d] sm:text-5xl">
             {personalizationEnabled ? (
@@ -70,7 +72,7 @@ export function StepResults({
               ) : (
                 <>
                   {occasionTitle}{" "}
-                  <span className="italic text-[#70707a]">(30)</span>
+                  <span className="italic text-[#70707a]">({occasionCount})</span>
                 </>
               )
             ) : (
@@ -146,11 +148,13 @@ export function StepResults({
               <button
                 type="button"
                 onClick={() =>
-                  setViewMode((prev) => (prev === "top3" ? "all30" : "top3"))
+                  setViewMode((prev) => (prev === "top3" ? "all" : "top3"))
                 }
                 className="ml-1 border border-[#0a0a0d] px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#0a0a0d] transition hover:bg-[#0a0a0d] hover:text-white"
               >
-                {viewMode === "top3" ? "Wszystkie 30" : "Tylko TOP 3"}
+                {viewMode === "top3"
+                  ? `Wszystkie ${occasionCount}`
+                  : "Tylko TOP 3"}
               </button>
             </>
           ) : (
@@ -163,10 +167,10 @@ export function StepResults({
                 aria-label="Filtruj kolekcję"
                 className="border-b border-[#0a0a0d] bg-transparent py-1 pr-2 text-xs font-medium text-[#0a0a0d] focus:outline-none"
               >
-                <option value="all">Wszystkie (120)</option>
+                <option value="all">Wszystkie ({CAPSULES.length})</option>
                 {OCCASION_CARDS.map((o) => (
                   <option key={o.id} value={o.id}>
-                    {o.title} (30)
+                    {o.title} ({o.count})
                   </option>
                 ))}
               </select>
@@ -269,10 +273,10 @@ export function StepResults({
         {personalizationEnabled && viewMode === "top3" && (
           <button
             type="button"
-            onClick={() => setViewMode("all30")}
+            onClick={() => setViewMode("all")}
             className="border border-[#0a0a0d] px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#0a0a0d] transition hover:bg-[#0a0a0d] hover:text-white"
           >
-            Wszystkie 30 kreacji →
+            Wszystkie {occasionCount} kreacji →
           </button>
         )}
       </div>
